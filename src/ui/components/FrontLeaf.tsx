@@ -126,7 +126,6 @@ export function FrontLeaf({
             )}
 
             <div className="prayer-source-box">
-              <span className="prayer-source-badge">{prayerTimes.sourceLabel}</span>
               <p className="prayer-source-note">
                 Namaz vakitleri temkin payı içerir; sağ sütun gerçek astronomik doğuş ve batıştır.
               </p>
@@ -195,6 +194,7 @@ export function FrontLeaf({
             </div>
 
             <div className="sky-duration-box">
+              <span className="sky-duration-label">Gün Uzunluğu</span>
               <strong>{astronomy.dayLengthFormatted}</strong>
               <span>{astronomy.dayLengthDeltaLabel}</span>
             </div>

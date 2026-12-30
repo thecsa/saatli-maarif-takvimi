@@ -40,7 +40,7 @@ export function BackLeaf({
 
         <header className="back-header">
           <div className="back-date">{dates.gregorianLong}</div>
-          <div className="back-brand">SAATLİ MAARİF</div>
+          <div className="back-brand">SAATLİ MAARİF TAKVİMİ</div>
         </header>
 
         {/* Tarihte Bugün */}

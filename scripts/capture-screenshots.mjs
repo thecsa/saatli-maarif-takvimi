@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { resolvePlaywrightExecutablePath } from './desktop-launcher.mjs';
 
-const BASE_URL = 'http://127.0.0.1:4173';
+const BASE_URL = 'http://127.0.0.1:4179';
 const OUT_DIR = resolve(process.cwd(), 'artifacts/screenshots');
 const STORAGE_KEY = 'saatli-maarif:archive:v1';
 

@@ -24,7 +24,12 @@ describe('Saatli Maarif Takvimi App integration', () => {
     expect(screen.getByText('Yiğit')).toBeInTheDocument();
     expect(screen.getByText(/Güneş Doğuşu/i)).toBeInTheDocument();
     expect(screen.getByText(/Güneş Batışı/i)).toBeInTheDocument();
-    expect(screen.getByText(/Astronomik Hesap · İzmir/i)).toBeInTheDocument();
+    expect(screen.getByText(/Gün Uzunluğu/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'SAATLİ MAARİF TAKVİMİ' })).toBeInTheDocument();
+    expect(screen.getByText('Saatli Maarif Takvimi · İzmir')).toBeInTheDocument();
+    expect(screen.getByText(/temkin payı içerir/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Astronomik Hesap · İzmir/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Diyanet · İzmir/i)).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/\bEvre\b/);
     expect(document.body.textContent).not.toMatch(/D\/B/);
 

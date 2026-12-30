@@ -30,7 +30,9 @@ test.describe('Saatli Maarif Takvimi — End-to-End', () => {
 
     // Verify today's front leaf elements & zero cryptic abbreviations
     const bodyText = (await page.locator('body').textContent()) ?? '';
-    expect(bodyText).toContain('SAATLİ MAARİF');
+    expect(bodyText).toContain('SAATLİ MAARİF TAKVİMİ');
+    expect(bodyText).toContain('Saatli Maarif Takvimi · İzmir');
+    expect(bodyText).toContain('Gün Uzunluğu');
     expect(bodyText).toContain('Güneş Doğuşu');
     expect(bodyText).toContain('Güneş Batışı');
     expect(bodyText).toContain('Ay Doğuşu');
@@ -38,6 +40,8 @@ test.describe('Saatli Maarif Takvimi — End-to-End', () => {
     expect(bodyText).toContain('Aydınlanma');
     expect(bodyText).toContain('Kız İsmi Önerisi');
     expect(bodyText).toContain('Erkek İsmi Önerisi');
+    expect(bodyText).not.toContain('Diyanet · İzmir');
+    expect(bodyText).not.toContain('Astronomik Hesap · İzmir');
     expect(bodyText).not.toMatch(/\bEvre\b/);
     expect(bodyText).not.toMatch(/D\/B/);
 
@@ -116,7 +120,7 @@ test.describe('Saatli Maarif Takvimi — End-to-End', () => {
 
   test('renders compact ?mode=widget with optional ?bg=transparent', async ({ page }) => {
     await page.goto('/?mode=widget');
-    await expect(page.getByText('SAATLİ MAARİF')).toBeVisible();
+    await expect(page.getByText('SAATLİ MAARİF TAKVİMİ')).toBeVisible();
     await expect(page.getByText(/Sıradaki Vakit/i)).toBeVisible();
     await expect(page.getByRole('link', { name: 'Tam Yaprağı Aç' })).toBeVisible();
 

@@ -125,3 +125,13 @@ Kullanıcı isteğiyle **1. yol** (Node.js tabanlı ortak masaüstü başlatıc�
   - Linux: `scripts/launch-desktop.sh` ortak Node başlatıcıya bağlandı.
 - **Test araçları:** `playwright.config.ts` ve `scripts/capture-screenshots.mjs` içindeki sabit `/usr/bin/chromium` yolu `resolvePlaywrightExecutablePath()` ile değiştirildi.
 - **Kırmızı → Yeşil TDD:** `tests/scripts/desktopLauncher.test.ts` (7 test) önce kırmızıda doğrulandı, ardından yeşile döndürüldü.
+
+---
+
+## Kayıt 8 — 30 Aralık 2026: Kullanıcı Görsel ve Metin İnce Ayarları
+
+1. Arayüzün dört noktasında (`WallBackboard`, `TopToolbar`, `BackLeaf`, `WidgetView`) `"Saatli Maarif"` ifadesi **`"Saatli Maarif Takvimi"`** olarak güncellendi; alt başlık tekrar olmaması için `"İzmir · Halk ve Gökyüzü"` yapıldı.
+2. Sağ sütundaki süre alanının üstüne **`"GÜN UZUNLUĞU"`** başlığı eklendi.
+3. Sol sütundaki `"Diyanet · İzmir"` / `"Astronomik Hesap · İzmir"` etiketi kaldırıldı; yalnızca açıklama cümlesi bırakıldı.
+4. `scripts/capture-screenshots.mjs` başka bir yerel uygulamayla çakışmaması için `4179` portuna alındı.
+5. Tüm değişiklikler kırmızı → yeşil TDD (`App.test.tsx`, `calendar.spec.ts`), `vite build`, 4/4 Playwright E2E ve 4 güncel Retina ekran görüntüsünün (`01`, `02`, `04`, `05`) tek satır sığma/düzen incelemesiyle doğrulandı.

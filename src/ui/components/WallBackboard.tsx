@@ -65,8 +65,8 @@ export function WallBackboard({ children }: WallBackboardProps) {
             </svg>
 
             <div className="masthead-text">
-              <h1 className="masthead-title">SAATLİ MAARİF</h1>
-              <p className="masthead-subtitle">İzmir · Halk ve Gökyüzü Takvimi</p>
+              <h1 className="masthead-title">SAATLİ MAARİF TAKVİMİ</h1>
+              <p className="masthead-subtitle">İzmir · Halk ve Gökyüzü</p>
             </div>
           </div>
         </div>

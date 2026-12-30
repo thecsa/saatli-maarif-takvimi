@@ -214,9 +214,9 @@
 
 .masthead-title {
   margin: 0;
-  font-size: clamp(20px, 3.2vw, 26px);
+  font-size: clamp(16px, 2.7vw, 22px);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.11em;
   color: #f3e4c3;
   text-shadow: 0 2px 3px rgba(24, 5, 7, 0.65);
   line-height: 1.08;
@@ -759,6 +759,16 @@
   font-size: 10.5px;
   line-height: 1.35;
   color: var(--ink-black-soft);
+}
+
+.sky-duration-label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
 }
 
 .sky-duration-box strong {
@@ -1388,8 +1398,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
-  letter-spacing: 0.15em;
+  font-size: 10px;
+  letter-spacing: 0.1em;
   font-weight: 700;
 }
 

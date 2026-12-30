@@ -17,7 +17,7 @@ export function TopToolbar({
     <nav className="top-toolbar" aria-label="Takvim araçları">
       <div className="toolbar-brand">
         <span className="toolbar-brand-dot" aria-hidden="true" />
-        <span>Saatli Maarif · İzmir</span>
+        <span>Saatli Maarif Takvimi · İzmir</span>
       </div>
 
       <div className="toolbar-actions">

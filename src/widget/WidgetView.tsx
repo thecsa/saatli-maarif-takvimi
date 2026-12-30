@@ -25,7 +25,7 @@ export function WidgetView({
       <SvgFilters />
       <article className="widget-card" aria-label="Saatli Maarif Takvimi kompakt görünüm">
         <header className="widget-card-header">
-          <span>SAATLİ MAARİF</span>
+          <span>SAATLİ MAARİF TAKVİMİ</span>
           <span>İZMİR</span>
         </header>
 
