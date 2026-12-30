@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { IconPencil } from './Icons';
 
 interface PencilNoteProps {
   dateKey: string;
@@ -8,10 +9,18 @@ interface PencilNoteProps {
 
 export function PencilNote({ dateKey, value, onChange }: PencilNoteProps) {
   const [status, setStatus] = useState<'idle' | 'saved'>('idle');
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
     setStatus('idle');
   }, [dateKey]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.max(82, el.scrollHeight)}px`;
+  }, [value, dateKey]);
 
   const handleChange = (next: string) => {
     onChange(next);
@@ -22,7 +31,8 @@ export function PencilNote({ dateKey, value, onChange }: PencilNoteProps) {
     <div className="pencil-note-wrap">
       <div className="pencil-note-header">
         <label htmlFor={`pencil-note-${dateKey}`} className="pencil-note-label">
-          ✎ Kurşun Kalem Notu
+          <IconPencil size={12} />
+          <span>Kurşun Kalem Notu</span>
         </label>
         <span className="pencil-save-status" aria-live="polite">
           {status === 'saved'
@@ -33,6 +43,7 @@ export function PencilNote({ dateKey, value, onChange }: PencilNoteProps) {
         </span>
       </div>
       <textarea
+        ref={textareaRef}
         id={`pencil-note-${dateKey}`}
         aria-label="Kurşun Kalem Notu"
         className="pencil-textarea"

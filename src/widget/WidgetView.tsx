@@ -30,59 +30,64 @@ export function WidgetView({
         </header>
 
         <div className="widget-card-body">
-          <div className="widget-top-row">
-            <div className="widget-day-block">
-              <span className={`widget-day-num${dates.isWeekend ? ' is-red' : ''}`}>
-                {dates.day}
-              </span>
-              <div className="widget-date-meta">
-                <span className="widget-month">{dates.monthName}</span>
-                <span className="widget-weekday">
-                  {dates.dayOfWeekName} · {dates.year}
+          <div className="paper-grain-overlay" aria-hidden="true" />
+          <div className="widget-inner">
+            <div className="widget-top-row">
+              <div className="widget-day-block">
+                <span className={`widget-day-num${dates.isWeekend ? ' is-red' : ''}`}>
+                  {dates.day}
+                </span>
+                <div className="widget-date-meta">
+                  <span className="widget-month">{dates.monthName}</span>
+                  <span className="widget-weekday">
+                    {dates.dayOfWeekName} · {dates.year}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="widget-old-dates">
+              <span>Hicri: {dates.hijri.formatted}</span>
+              <span>Rumi: {dates.rumi.formatted}</span>
+            </div>
+
+            <div className="widget-moon-row">
+              <MoonPhaseSvg
+                phaseAngleDeg={astronomy.moonPhaseAngleDeg}
+                size={48}
+                label={astronomy.moonPhaseLabel}
+              />
+              <div className="widget-moon-info">
+                <strong>{astronomy.moonPhaseLabel}</strong>
+                <span>
+                  Aydınlanma: %{astronomy.moonIlluminationPercent} · {astronomy.referenceTimeLabel}
                 </span>
               </div>
             </div>
-          </div>
 
-          <div className="widget-old-dates">
-            <span>Hicri: {dates.hijri.formatted}</span>
-            <span>Rumi: {dates.rumi.formatted}</span>
-          </div>
-
-          <div className="widget-moon-row">
-            <MoonPhaseSvg
-              phaseAngleDeg={astronomy.moonPhaseAngleDeg}
-              size={48}
-              label={astronomy.moonPhaseLabel}
-            />
-            <div className="widget-moon-info">
-              <strong>{astronomy.moonPhaseLabel}</strong>
-              <span>Aydınlanma: %{astronomy.moonIlluminationPercent} · {astronomy.referenceTimeLabel}</span>
+            <div className="widget-stats">
+              <div className="widget-stat-box">
+                <span>Güneş Doğuşu</span>
+                <strong>{astronomy.sunrise ?? '—'}</strong>
+              </div>
+              <div className="widget-stat-box">
+                <span>Güneş Batışı</span>
+                <strong>{astronomy.sunset ?? '—'}</strong>
+              </div>
             </div>
-          </div>
 
-          <div className="widget-stats">
-            <div className="widget-stat-box">
-              <span>Güneş Doğuşu</span>
-              <strong>{astronomy.sunrise ?? '—'}</strong>
+            <div className="widget-next-prayer">
+              <span>
+                Sıradaki Vakit: {nextPrayer.name}
+                {nextPrayer.isTomorrow ? ' (yarın)' : ''}
+              </span>
+              <strong>{nextPrayer.time}</strong>
             </div>
-            <div className="widget-stat-box">
-              <span>Güneş Batışı</span>
-              <strong>{astronomy.sunset ?? '—'}</strong>
-            </div>
-          </div>
 
-          <div className="widget-next-prayer">
-            <span>
-              Sıradaki Vakit: {nextPrayer.name}
-              {nextPrayer.isTomorrow ? ' (yarın)' : ''}
-            </span>
-            <strong>{nextPrayer.time}</strong>
+            <a className="widget-open-link" href="/">
+              Tam Yaprağı Aç
+            </a>
           </div>
-
-          <a className="widget-open-link" href="/">
-            Tam Yaprağı Aç
-          </a>
         </div>
       </article>
     </div>

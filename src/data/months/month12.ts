@@ -123,8 +123,8 @@ export const MONTH_12_DATA: Record<MonthDayKey, DayContent> = {
       prepTime: '75 dk',
       ingredients: ['2 su bardağı ince bulgur', '250 g kıyma', '1 su bardağı haşlanmış nohut', '1 kuru soğan', '1 yemek kaşığı biber salçası', '2 yemek kaşığı tereyağı ve limon'],
       steps: [
-        'Islatılan bulguru tuz ve az unla yoğurup iri içli köfteler ve nohut büyüklüğünde köftecikler yapın.',
-        'Tereyağında soğan ve salçayı kavurup sıcak su ve nohutu kaynamaya alın.',
+        'Kıymayı doğranmış soğan ve baharatla kavurup soğutun. Islatılan bulguru tuz ve az unla yoğurup yarısını kıyma doldurarak iri içli köfte (analı), kalanını nohut büyüklüğünde köftecikler (kızlı) yapın.',
+        'Tereyağında salçayı kavurup sıcak su ve nohutu kaynamaya alın.',
         'Önce iri köfteleri, ardından küçük köfteleri ekleyip yumuşayınca limonla sıcak servis edin.',
       ],
     },
@@ -288,7 +288,7 @@ export const MONTH_12_DATA: Record<MonthDayKey, DayContent> = {
     },
     bookQuote: {
       text: 'Her çocuk dünyaya, Tanrı’nın insanlıktan hâlâ umut kesmediğinin mesajıyla gelir.',
-      book: 'Gitanjali',
+      book: 'Başıboş Kuşlar (Stray Birds)',
       author: 'Rabindranath Tagore',
     },
   },
@@ -437,15 +437,15 @@ export const MONTH_12_DATA: Record<MonthDayKey, DayContent> = {
       { year: 1903, text: 'Wright kardeşler, Kuzey Carolina’daki Kitty Hawk sahilinde ilk motorlu ve kontrollü uçuşu yaptı.' },
     ],
     dish: {
-      name: 'Fırınlanmış Kuru Patlıcan Dolması',
+      name: 'Fırında Ayvalı Kuzu İncik',
       season: 'Kış',
-      prepTime: '65 dk',
-      ingredients: ['15 adet kuru patlıcan', '1,5 su bardağı pirinç', '2 kuru soğan', '1 yemek kaşığı biber salçası', '2 yemek kaşığı nar ekşisi', 'Yarım çay bardağı zeytinyağı', '1 yemek kaşığı sumak ve kuru nane'],
+      prepTime: '95 dk',
+      ingredients: ['4 adet kuzu incik', '2 adet ayva', '8 adet arpacık soğan', '1 yemek kaşığı tereyağı', '1 defne yaprağı', 'Tuz ve karabiber'],
       steps: [
-        'Kuru patlıcanları kaynar suda hafifçe yumuşayana dek haşlayıp süzün.',
-        'Zeytinyağında soğanı kavurup pirinç, salça, nar ekşisi ve baharatlarla iç harcı hazırlayın.',
-        'Patlıcanların ağzında bir parmak boşluk bırakarak doldurup tencereye dizin.',
-        'Ilık su ekleyip kısık ateşte pişirin, dilerseniz son beş dakika fırında hafif kızartın.',
+        'Kuzu incikleri tereyağında mühürleyip derin fırın kabına alın.',
+        'Arpacık soğan, defne yaprağı, tuz, karabiber ve sıcak su ekleyip üzerini kapatın.',
+        '180 derece fırında etler yumuşayana dek yaklaşık 60 dakika pişirin.',
+        'Dilimlenmiş ayvaları ekleyip 25 dakika daha üzeri hafif kızarana dek fırınlayın.',
       ],
     },
     bookQuote: {
@@ -794,7 +794,7 @@ export const MONTH_12_DATA: Record<MonthDayKey, DayContent> = {
       name: 'Hünkar Beğendi',
       season: 'Kış',
       prepTime: '70 dk',
-      ingredients: ['500 g kuşbaşı kuzu eti', '4 adet iri kemer patlıcan', '2 yemek kaşığı tereyağı', '2 yemek kaşığı un', '1,5 su bardağı sıcak süt', '100 g rendelenmiş taze kaşar peyniri', '1 yemek kaşığı domates salçası, kekik ve tuz'],
+      ingredients: ['500 g kuşbaşı kuzu eti', '4 adet iri kemer patlıcan (kışın közlenmiş kavanoz da olur)', '2 yemek kaşığı tereyağı', '2 yemek kaşığı un', '1,5 su bardağı sıcak süt', '100 g rendelenmiş taze kaşar peyniri', '1 yemek kaşığı domates salçası, kekik ve tuz'],
       steps: [
         'Kuzu etlerini tencerede suyunu salıp çekene kadar kavurun; salça, tuz, kekik ve sıcak su ekleyip kısık ateşte lokum gibi pişirin.',
         'Patlıcanları közde ya da fırında iyice yumuşayana dek közleyin, kabuklarını soyup limonlu suda kısa süre bekletip incecik kıyın.',
@@ -804,9 +804,9 @@ export const MONTH_12_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'Mutluluk büyük vaatlerde değil; sevdiğin insanla aynı sofrada oturup aynı sıcak günü paylaşabilmekte saklıdır.',
-      book: 'Gitanjali',
-      author: 'Rabindranath Tagore',
+      text: 'İnsan ancak yüreğiyle doğru görebilir; asıl görülmesi gerekenler gözlere görünmez.',
+      book: 'Küçük Prens',
+      author: 'Antoine de Saint-Exupéry',
     },
   },
   '12-31': {

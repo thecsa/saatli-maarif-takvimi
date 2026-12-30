@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { getDayContent, searchArchiveContent } from '../../core/contentStore';
 import { getCalendarDates, isFutureDate } from '../../core/date';
 import type { ArchiveFilter, ArchiveState, DateKey } from '../../core/types';
+import { IconDownload, IconUpload } from './Icons';
 
 interface ArchiveDrawerProps {
   isOpen: boolean;
@@ -51,7 +52,6 @@ export function ArchiveDrawer({
 
   const searchHits = useMemo(() => {
     if (!query.trim()) return null;
-    // Search across saved/torn/noted leaves, plus past days? Start with archive leaves cleanly.
     return searchArchiveContent(query, filteredDates, state.notes);
   }, [query, filteredDates, state.notes]);
 
@@ -195,9 +195,9 @@ export function ArchiveDrawer({
                   <div className="archive-item-top">
                     <span className="archive-item-date">{d.gregorianLong}</span>
                     <span className="archive-item-badges">
-                      {isSaved && <span className="mini-tag">★ Saklı</span>}
-                      {isTorn && <span className="mini-tag">Koparık</span>}
-                      {note && <span className="mini-tag mini-tag-note">Notlu</span>}
+                      {isSaved && <span className="stamp-tag">Saklı</span>}
+                      {isTorn && <span className="stamp-tag">Koparılmış</span>}
+                      {note && <span className="stamp-tag stamp-tag-note">Notlu</span>}
                     </span>
                   </div>
                   <div className="archive-item-meta">
@@ -222,14 +222,16 @@ export function ArchiveDrawer({
         <footer className="archive-footer">
           <div className="archive-backup-row">
             <button type="button" className="tool-btn" onClick={onExportBackup}>
-              ↓ Yedeği İndir (JSON)
+              <IconDownload size={13} />
+              <span>Yedeği İndir</span>
             </button>
             <button
               type="button"
               className="tool-btn"
               onClick={() => fileInputRef.current?.click()}
             >
-              ↑ Yedekten Geri Yükle
+              <IconUpload size={13} />
+              <span>Yedekten Yükle</span>
             </button>
             <input
               ref={fileInputRef}

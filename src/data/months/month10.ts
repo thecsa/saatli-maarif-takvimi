@@ -1405,7 +1405,7 @@ export const MONTH_10_DATA: Record<MonthDayKey, DayContent> = {
       },
       {
         year: 1925,
-        text: '29 Ekim günü çıkarılan yasayla resmen Cumhuriyet Bayramı olarak kutlanmaya başlandı.',
+        text: '19 Nisan 1925’te çıkarılan yasayla 29 Ekim ilk kez resmen Cumhuriyet Bayramı olarak kutlandı.',
       },
       {
         year: 1933,
@@ -1413,11 +1413,12 @@ export const MONTH_10_DATA: Record<MonthDayKey, DayContent> = {
       },
     ],
     dish: {
-      name: 'İrmikli ve Fıstıklı Kuzu Kapama',
+      name: 'Fıstıklı Kuzu Kapama',
       season: 'Sonbahar',
       prepTime: '85 dk',
       ingredients: [
         '600 g kemikli kuzu incik',
+        '2 adet defne yaprağı',
         '2 su bardağı baldo pirinç',
         '10 adet arpacık soğan',
         '2 yemek kaşığı tereyağı',

@@ -28,7 +28,7 @@ async function main() {
       await page.getByRole('button', { name: /Arka Yüzü Çevir/i }).click();
       await page.waitForTimeout(800);
       await page.getByLabel('Kurşun Kalem Notu').fill(
-        'Bugün İzmir’de serin ama pırıl pırıl bir akşam var. Hünkar beğendi yaptık, akşam dışarı çıkıp aya baktık! ÇĞIİÖŞÜçğıiöşü',
+        'Bugün İzmir’de serin ama pırıl pırıl bir akşam var. Hünkar beğendi yaptık, akşam dışarı çıkıp aya baktık! Hâlâ rüzgâr esiyor. ÇĞIİÖŞÜçğıiöşü',
       );
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(350);
@@ -60,9 +60,9 @@ async function main() {
       await ctx.close();
     }
 
-    // 4. Desktop Standalone App Window (940x940)
+    // 4. Genuine Narrow / Mobile Responsive Window (440x920 CSS px)
     {
-      const ctx = await browser.newContext({ viewport: { width: 940, height: 940 }, deviceScaleFactor: 2 });
+      const ctx = await browser.newContext({ viewport: { width: 440, height: 920 }, deviceScaleFactor: 2 });
       const page = await ctx.newPage();
       await page.goto(BASE_URL, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
@@ -107,9 +107,9 @@ async function main() {
       await ctx.close();
     }
 
-    // 7. Turkish Font Glyph + Moon Phase Visual Audit Sheet
+    // 7. Turkish Font Glyph (incl. ÂÎÛâîû!) + Maria Moon Phase Visual Audit Sheet
     {
-      const ctx = await browser.newContext({ viewport: { width: 1040, height: 640 }, deviceScaleFactor: 2 });
+      const ctx = await browser.newContext({ viewport: { width: 1040, height: 680 }, deviceScaleFactor: 2 });
       const page = await ctx.newPage();
       await page.goto(BASE_URL, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
@@ -133,33 +133,33 @@ async function main() {
             body {
               margin: 0;
               padding: 28px;
-              background: #e3dfd4;
+              background: #ddd8cc;
               color: #1e1d1a;
               font-family: 'Space Grotesk', sans-serif;
             }
-            h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: 0.08em; color: #9f1c1c; text-transform: uppercase; }
+            h2 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.08em; color: #931d19; text-transform: uppercase; }
             .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
-            .card { background: #dad5c8; border: 1px solid rgba(30,29,26,0.2); border-radius: 6px; padding: 12px; text-align: center; }
+            .card { background: #d4cec0; border: 1px solid rgba(30,29,26,0.22); border-radius: 4px; padding: 12px; text-align: center; }
             .card strong { display: block; margin-top: 6px; font-size: 12px; }
-            .glyph-box { padding: 14px; border: 1px dashed rgba(30,29,26,0.3); margin-bottom: 12px; background: #eae6dc; }
-            .label { font-size: 11px; color: #5a554c; margin-bottom: 4px; font-family: sans-serif; }
-            .sample { font-size: 24px; line-height: 1.4; }
+            .glyph-box { padding: 14px; border: 1px dashed rgba(30,29,26,0.34); margin-bottom: 12px; background: #e6e1d5; }
+            .label { font-size: 11px; color: #575249; margin-bottom: 4px; font-family: sans-serif; }
+            .sample { font-size: 22px; line-height: 1.45; }
           </style>
         </head>
         <body>
-          <h2>Ay Evreleri Görsel Doğrulama (Kuzey Yarım Küre / İzmir)</h2>
+          <h2>Ay Evreleri Görsel Doğrulama — Hizalı Maria Katmanı (Kuzey Yarım Küre / İzmir)</h2>
           <div class="row" id="moons"></div>
-          <h2>Türkçe Karakter ve Font Doğrulama (Ç Ğ I İ Ö Ş Ü ç ğ ı i ö ş ü â î û)</h2>
+          <h2>Türkçe Karakter ve Şapkalı Harf Doğrulama (Ç Ğ I İ Ö Ş Ü ç ğ ı i ö ş ü Â Î Û â î û)</h2>
           <div class="glyph-box">
             <div class="label">Excalifont (tek başına — eksik glif kontrolü)</div>
-            <div class="sample" style="font-family: 'ExcalifontOnly', monospace; color: #3f3f3a;">
-              ÇĞIİÖŞÜ çğıiöşü — Hünkar Beğendi, Yiğit, Ece, İzmir’de akşam güneş batışı!
+            <div class="sample" style="font-family: 'ExcalifontOnly', monospace; color: #454540;">
+              ÇĞIİÖŞÜ çğıiöşü ÂÎÛ âîû — Hâlâ rüzgâr esiyor; Hünkar Beğendi, Yiğit, Ece!
             </div>
           </div>
           <div class="glyph-box">
-            <div class="label">Excalifont + yerel yedek zinciri</div>
-            <div class="sample" style="font-family: 'ExcalifontWithFallback', 'Patrick Hand', cursive; color: #3f3f3a;">
-              ÇĞIİÖŞÜ çğıiöşü — Hünkar Beğendi, Yiğit, Ece, İzmir’de akşam güneş batışı!
+            <div class="label">Excalifont + yerel yedek zinciri (Patrick Hand)</div>
+            <div class="sample" style="font-family: 'ExcalifontWithFallback', 'Patrick Hand', cursive; color: #454540;">
+              ÇĞIİÖŞÜ çğıiöşü ÂÎÛ âîû — Hâlâ rüzgâr esiyor; Hünkar Beğendi, Yiğit, Ece!
             </div>
           </div>
           <script>
@@ -173,7 +173,8 @@ async function main() {
               ['Son Dördün (Yarım Ay)', 270],
               ['Küçülen Hilal', 315],
             ];
-            function path(deg, r = 34) {
+            const maria = '<ellipse cx="30" cy="30" rx="9.5" ry="8" transform="rotate(-18 30 30)"/><ellipse cx="47" cy="27" rx="7" ry="5.5" transform="rotate(12 47 27)"/><ellipse cx="56" cy="40" rx="8" ry="10" transform="rotate(10 56 40)"/><ellipse cx="35" cy="52" rx="6.5" ry="4.5" transform="rotate(-8 35 52)"/><ellipse cx="51" cy="56" rx="5" ry="4"/>';
+            function path(deg, r = 40) {
               if (deg <= 2 || deg >= 358) return '';
               if (deg >= 178 && deg <= 182) return 'M '+r+' 0 A '+r+' '+r+' 0 1 1 '+r+' '+(2*r)+' A '+r+' '+r+' 0 1 1 '+r+' 0 Z';
               const rad = deg * Math.PI / 180;
@@ -186,7 +187,8 @@ async function main() {
             const grid = document.getElementById('moons');
             for (const [label, deg] of phases) {
               const p = path(deg);
-              grid.innerHTML += '<div class="card"><svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="34" fill="#23221e" stroke="#222" stroke-width="1.2"/>' + (p ? '<g transform="translate(4,4)"><path d="'+p+'" fill="#efe6cf"/></g>' : '') + '</svg><strong>'+label+' ('+deg+'°)</strong></div>';
+              const id = 'm' + deg;
+              grid.innerHTML += '<div class="card"><svg width="78" height="78" viewBox="0 0 88 88"><defs><clipPath id="'+id+'-c"><circle cx="44" cy="44" r="40"/></clipPath>'+(p?'<clipPath id="'+id+'-l"><path d="'+p+'" transform="translate(4,4)"/></clipPath>':'')+'<filter id="'+id+'-b"><feGaussianBlur stdDeviation="0.9"/></filter></defs><circle cx="44" cy="44" r="40" fill="#23221f"/><g clip-path="url(#'+id+'-c)"><g filter="url(#'+id+'-b)" opacity="0.2" fill="#4e4a42">'+maria+'</g>'+(p?'<path d="'+p+'" transform="translate(4,4)" fill="#ece4cf"/><g clip-path="url(#'+id+'-l)" filter="url(#'+id+'-b)" opacity="0.14" fill="#7d725b">'+maria+'</g><path d="'+p+'" transform="translate(4,4)" fill="none" stroke="rgba(30,29,26,0.16)" stroke-width="1.2"/>':'')+'</g><circle cx="44" cy="44" r="40" fill="none" stroke="rgba(30,29,26,0.78)" stroke-width="1.25"/></svg><strong>'+label+' ('+deg+'°)</strong></div>';
             }
           </script>
         </body>

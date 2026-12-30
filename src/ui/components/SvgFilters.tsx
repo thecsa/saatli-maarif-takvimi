@@ -7,33 +7,73 @@ export function SvgFilters() {
       aria-hidden="true"
     >
       <defs>
-        {/* Organic unbleached samanlı kağıt fiber noise */}
+        {/* Anisotropic unbleached samanlı kağıt pulp fiber & fine speck noise */}
         <filter id="samanli-grain" x="0%" y="0%" width="100%" height="100%">
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.72"
-            numOctaves="4"
+            baseFrequency="0.06 0.42"
+            numOctaves="3"
             seed="17"
-            result="noise"
+            result="fibers"
           />
           <feColorMatrix
             type="matrix"
             values="
-              0.33 0.33 0.33 0 0.25
-              0.31 0.31 0.31 0 0.22
-              0.27 0.27 0.27 0 0.17
-              0    0    0    0.34 0
+              0.30 0.30 0.25 0 0.36
+              0.28 0.28 0.24 0 0.34
+              0.24 0.23 0.20 0 0.30
+              0    0    0    0.32 0
             "
-            in="noise"
-            result="paperFiber"
+            in="fibers"
+            result="fiberLayer"
+          />
+          <feTurbulence
+            type="turbulence"
+            baseFrequency="0.65"
+            numOctaves="2"
+            seed="9"
+            result="specks"
+          />
+          <feColorMatrix
+            type="matrix"
+            values="
+              0.15 0.12 0.10 0 0.48
+              0.14 0.11 0.09 0 0.46
+              0.12 0.10 0.08 0 0.43
+              0    0    0    0.16 0
+            "
+            in="specks"
+            result="speckLayer"
+          />
+          <feBlend mode="multiply" in="fiberLayer" in2="speckLayer" />
+        </filter>
+
+        {/* Subtle wall plaster texture */}
+        <filter id="plaster-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.35"
+            numOctaves="3"
+            seed="3"
+            result="wall"
+          />
+          <feColorMatrix
+            type="matrix"
+            values="
+              0.2 0.2 0.2 0 0.62
+              0.2 0.2 0.2 0 0.59
+              0.2 0.2 0.2 0 0.54
+              0   0   0   0.18 0
+            "
+            in="wall"
           />
         </filter>
 
-        {/* Subtle dry-graphite pencil texture for Excalifont handwritten notes */}
+        {/* Crisp dry 2B graphite pencil tooth for Excalifont handwritten notes */}
         <filter id="graphite-grain" x="-2%" y="-2%" width="104%" height="104%">
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.95"
+            baseFrequency="1.1"
             numOctaves="2"
             seed="7"
             result="granule"
@@ -41,7 +81,7 @@ export function SvgFilters() {
           <feDisplacementMap
             in="SourceGraphic"
             in2="granule"
-            scale="0.75"
+            scale="0.34"
             xChannelSelector="R"
             yChannelSelector="G"
           />

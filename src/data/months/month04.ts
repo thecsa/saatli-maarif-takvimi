@@ -512,7 +512,7 @@ export const MONTH_04_DATA: Record<MonthDayKey, DayContent> = {
         'Tencerede zeytinyağıyla doğranmış soğanı yumuşayana kadar hafifçe çevirin.',
         'Küp doğranmış patatesi ve bezelyeleri ekleyip birkaç dakika soteleyin.',
         'Sıcak suyu ve tuzu ilave ederek sebzeler yumuşayana dek yaklaşık 20 dakika pişirin.',
-        'Ocaktan alıp taze nane yapraklarını ekleyerek pürüzsüz olana kadar blendırdan geçirin.',
+        'Ocaktan alıp taze nane yapraklarını ekleyerek pürüzsüz olana kadar blenderdan geçirin.',
         'Kaseye alıp üzerine birkaç damla zeytinyağı ve karabiber gezdirin.',
       ],
     },
@@ -1048,7 +1048,7 @@ export const MONTH_04_DATA: Record<MonthDayKey, DayContent> = {
       },
       {
         year: 1616,
-        text: 'Dünya edebiyatının büyük ustaları William Shakespeare ve Miguel de Cervantes aynı yıl anıldı.',
+        text: 'Dünya edebiyatının iki büyük ustası Miguel de Cervantes (22 Nisan) ve William Shakespeare (Jülyen 23 Nisan) 1616’da aynı günlerde vefat etti.',
       },
     ],
     dish: {
@@ -1066,7 +1066,7 @@ export const MONTH_04_DATA: Record<MonthDayKey, DayContent> = {
       steps: [
         'Havuç, kabak ve patatesi küçük küpler halinde doğrayıp zeytinyağında hafifçe çevirin.',
         'Taze bezelyeleri ve sıcak suyu ekleyip tüm sebzeler yumuşayana kadar pişirin.',
-        'Pişen çorbayı pürüzsüz olana kadar blendırdan geçirin veya taneli bırakın.',
+        'Pişen çorbayı pürüzsüz olana kadar blenderdan geçirin veya taneli bırakın.',
         'Tuz ekleyip kaselere alın, üzerine kıyılmış dereotu serperek ılık servis edin.',
       ],
     },

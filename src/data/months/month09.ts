@@ -424,9 +424,9 @@ export const MONTH_09_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'İzmir’de sabah oldu mu, kordondan yükselen ışık bütün yorgunluğu alıp götürür.',
+      text: 'Çünkü ayrılık da sevdaya dahil, çünkü ayrılanlar hâlâ sevgili.',
       book: 'Ayrılık Sevdaya Dahil',
-      author: 'Attila İlhan',
+      author: 'Attilâ İlhan',
     },
   },
   '09-10': {

@@ -61,3 +61,35 @@ Bağımsız bir `Design Spec Reviewer` alt ajanı tasarım dokümanını inceled
 - **Kırmızı→Yeşil TDD Yakalaması (Rumi Yılbaşı):** İlk test çalıştırmasında `date.test.ts` içinde geleneksel Rumi yılının `1 Mart` (14 Mart Miladi) tarihinde döndüğü yakalandı (`2026-03-10` → `25 Şubat 1441`, `2026-03-14` → `1 Mart 1442`). Aynı anda `folkCalendar.ts` içinde `1 Kanunusani` tarihi `01-13` yerine doğru karşılığı olan `01-14`'e düzeltildi.
 - **Test Durumu (Çekirdek + Varlıklar + Ses + Widget):** Tüm testler kırmızıdan yeşile geçti (`35/35` çekirdek + varlık testi, `6/6` ses ve widget testi).
 - **366 Günlük Türkçe Veri Seti:** Çakışmaları önlemek için ayrık bebek ismi baş harf kovaları, ayrık bölgesel yemek temaları ve ayrık yazar havuzlarıyla **6 paralel alt ajan** (`Months 01-02` … `Months 11-12 Curator`) görevlendirildi. Bugünün (`12-30`) yaprağına kullanıcının çocukluk anıları özellikle yerleştirildi: *Hünkar Beğendi*, *Ece*, *Yiğit*. `09-09` gününe *İzmir'in Kurtuluşu (1922)* eklendi.
+
+---
+
+## Kayıt 4 — 30 Aralık 2026: 366 Günlük Veri Doğrulama ve İçerik Denetimi
+
+- İlk tam birleştirme sonrasında benzersizlik testi (`contentIntegrity.test.ts`) **33 çapraz ay yemek adı çakışması** yakaladı; 33'ü de yöresel Anadolu/Ege mevsim yemekleriyle değiştirilerek 366/366 tekrarsız hale getirildi (`52/52` test yeşil).
+- Bağımsız **Turkish Content & Fact Auditor** alt ajanı tüm 12 aydan seçilen 32 günü denetledi. Bulunan ve düzeltilen kritik maddeler:
+  - **Tarih hassasiyeti:** `01-01` (Jül Sezar *diktatör*), `03-08` (Yıldırım Bayezid vefat zamanlaması), `03-27` (*Dünya Tiyatro Günü* tekil), `04-23` (Cervantes/Shakespeare Jülyen-Gregoryen farkı), `05-03` (Kolomb Jamaika'yı 3 Mayıs'ta gördü, 5 Mayıs'ta karaya çıktı), `06-21` (Zonguldak/Adapazarı & *Ankara Devlet Konservatuvarı Tatbikat Sahnesi*), `07-09` (Sicilya gece hava indirmesi), `10-29` (628 sayılı yasa **19 Nisan 1925**).
+  - **Mutfak tutarlılığı:** `02-07` (*Suluköfte* eksik malzemeler), `07-24` (*Kabak Sinkonta* kışlık balkabağı olduğu için yazlık *Zeytinyağlı Kabak Çiçeği Kızartması* / sakız kabağı yemeğiyle güncellendi), `10-29` (*Fıstıklı Kuzu Kapama* + defne yaprağı), `12-05` (*Malatya Analı Kızlı* kıyma iç harcı adımı), `12-17` (*Fırında Ayvalı Kuzu İncik* tekrarı giderildi), `12-30` (*Hünkar Beğendi* kış mevsimi için közlenmiş kavanoz notu).
+  - **Edebi atıflar:** `01-01` (Tanpınar *Saatleri Ayarlama Enstitüsü* gerçek cümlesi), `02-14` (*Kürk Mantolu Madonna* tam metin alıntı), `02-29` (Yahya Kemal *Deniz Türküsü*), `06-05` (*yaylaların esintisi*), `09-09` (*Attilâ İlhan*, *Ayrılık Sevdaya Dahil*), `12-11` (*Başıboş Kuşlar / Stray Birds*), `12-30` (*Küçük Prens* alıntısı).
+  - **Yazım / isim anlamları:** `01-12` (*Âmine*), `04-11`/`04-23` (*blenderdan*), `05-19` (*Ilgar*), `11-10` (*Uygur*).
+
+---
+
+## Kayıt 5 — 30 Aralık 2026: Görsel Öz-Denetim (1. ve 2. İterasyon)
+
+### 1. İterasyon Bulguları (Kendi Gözlerimiz + `Visual & Print Design Critic` Alt Ajanı)
+- **İyi olanlar:** Bordo mukavva ve sıcak mürekkep paleti, arka yüzde ters geçen hayalet gün numarası (`30`), **Excalifont**'un tüm Türkçe karakterleri (`ÇĞIİÖŞÜçğıiöşüÂÎÛâîû`) yerel yedek bile gerekmeden kusursuz çizmesi, kuzey yarım küre ay evre geometrisi ve canlı Diyanet İzmir vakitleri (`21 Recep 1448`, `06:53–19:29`).
+- **Düzeltilenler:**
+  1. Düzensiz tekrarlayan nokta gradyanları kaldırıldı; yerine organik SVG samanlı kağıt lifleri + anizotropik `#samanli-grain` filtresi getirildi.
+  2. Parlak mavi sistem emojileri (`🔊`) ve kırılgan Unicode simgeler (`✂`, `↻`, `☆`) tek renk çizgi **SVG ikonlarla** (`Icons.tsx`) değiştirildi.
+  3. `MoonPhaseSvg` içindeki çift/kaymış krater hatası giderildi; tek hizalı ve aydınlık/karanlık yarım küreye ayrı kırpılmış yumuşak maria katmanı eklendi.
+  4. Pirinç klipsin üstündeki yaldızlı çerçeve kesilmesi düzeltildi, klips altına **gerçekçi yarım daire tırtıllı koparma dişleri** açıldı, saat amblemine kurma kolu (crown stem) eklendi, alttaki kağıt bloğu yamuk görünümden kurtarılıp **kalan gün sayısına göre incelen düz kesilmiş istife** (`--stack-depth`) dönüştürüldü.
+  5. SaaS tarzı baskın kırmızı butonlar **ıstampa mürekkepli çerçeveli düğmelere** çekildi; `Namaz Vakitleri` sütunundaki boşluk *Sıradaki vakit* satırıyla dengelendi; sağ sütundaki kutucuklar ve `Anlık bak` çerçevesi sade noktalı çizgilere çevrildi; `Bekleyen yaprak` uyarısı *"Geçmiş günlerden..."* olarak düzeltildi.
+  6. Arka yüz kurşun kalem notunda tarayıcının `//` boyutlandırma tutamacı kapatıldı, çizgilerle metin kayması sıfırlandı, grafit yer değiştirme bulanıklığı azaltıldı (`scale: 0.34`).
+  7. Saklanan Yapraklar Kutusu'nda `Koparık` etiketi `KOPARILMIŞ` oldu; rozetler **ıstampa damgalarına** dönüştürüldü; `(JSON)` teknik ifadesi sadeleştirildi.
+  8. `04-narrow-window.png` gerçek dar ekran boyutunda (`440×920`) yeniden çekildi ve mobil başlık/düğme akışı düzeltildi.
+  9. **Kullanıcı tercihi korundu:** Tüm tipografik iyileştirmeler kullanıcının seçtiği **Space Grotesk** fontu korunarak yapıldı.
+
+### 2. İterasyon Bulguları (7 Güncel PNG İncelendi)
+- **İyi olanlar:** Samanlı kağıt dokusu, tırtıllı koparma çizgisi, pirinç donanım, çizgi SVG ikonlar, hizalı ay mariaları, `ÂÎÛâîû` dahil eksiksiz Excalifont, çizgiye tam oturan kuru 2B grafit notu, ıstampa damgalı arşiv kartları, sade `320px` widget ve `440px` dar görünüm beklenen sıcak nostalji seviyesine ulaştı.
+- **Son rötuşlar:** Tam sayfa ekran görüntüsünde alt şeritte dikiş oluşturmaması için `body` sabit arka plan ayarı kaldırılıp `.app-shell::before` katmanı `position: absolute` yapıldı; `12-30` tarihindeki düz tırnak (`"`) tipografik `”` ile değiştirildi.

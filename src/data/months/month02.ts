@@ -308,7 +308,8 @@ export const MONTH_02_DATA: Record<MonthDayKey, DayContent> = {
         '2 adet patates',
         '1 adet havuç',
         '1 yemek kaşığı domates salçası',
-        'Kuru nane, zeytinyağı ve tuz',
+        '1 adet kuru soğan, 1 yemek kaşığı un',
+        'Kuru nane, karabiber, zeytinyağı ve tuz',
       ],
       steps: [
         'Kıyma, ince bulgur, tuz ve karabiberi yoğurup küçük yuvarlak köfteler hazırlayın ve unlayın.',
@@ -640,7 +641,7 @@ export const MONTH_02_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'Ruhumuz olduğunu bazen başkaları sayesinde anlarız.',
+      text: 'Sen bana, dünyada başka türlü bir hayatın da mevcut olduğunu, benim bir de ruhum bulunduğunu öğrettin.',
       book: 'Kürk Mantolu Madonna',
       author: 'Sabahattin Ali',
     },
@@ -1349,8 +1350,8 @@ export const MONTH_02_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'Zaman bazen bir sıçrayış yapar; o anı fark eden insan ömrüne yeni bir gün kazanır.',
-      book: 'Kendi Gök Kubbemiz',
+      text: 'İnsan âlemde hayal ettiği müddetçe yaşar.',
+      book: 'Kendi Gök Kubbemiz (Deniz Türküsü)',
       author: 'Yahya Kemal Beyatlı',
     },
   },

@@ -114,7 +114,7 @@ export const MONTH_05_DATA: Record<MonthDayKey, DayContent> = {
     history: [
       {
         year: 1494,
-        text: 'Kâşif Kristof Kolomb, ikinci Atlantik yolculuğu sırasında Jamaika Adası’na ayak bastı.',
+        text: 'Kâşif Kristof Kolomb, ikinci Atlantik yolculuğu sırasında Jamaika Adası’nı ilk kez gördü (5 Mayıs’ta karaya çıktı).',
       },
       {
         year: 1944,
@@ -883,7 +883,7 @@ export const MONTH_05_DATA: Record<MonthDayKey, DayContent> = {
     },
     boyName: {
       name: 'Ilgar',
-      meaning: 'Çevik, atılgan, hızlı hareket eden cesur ve kararlı kimse',
+      meaning: 'Hızlı akın, hücum; atın dörtnala koşusu ve verilen söz anlamlarına gelir.',
     },
     history: [
       {

@@ -7,54 +7,52 @@
 }
 
 :root {
-  /* Fonts */
+  /* Fonts — Space Grotesk kept per user preference, tuned for editorial letterpress stature */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-hand: 'Excalifont', 'Patrick Hand', cursive;
 
-  /* Wall & physical environment */
-  --wall-light: #d6cfc2;
-  --wall-mid: #c5bdb0;
-  --wall-shadow: #a59b8b;
+  /* Wall & physical environment (warm muted limewash plaster) */
+  --wall-light: #d2cbc0;
+  --wall-mid: #c0b7aa;
+  --wall-shadow: #9d9282;
 
   /* Burgundy cardboard backboard (classic Saatli Maarif) */
-  --board-top: #6d191e;
-  --board-mid: #5a1317;
-  --board-deep: #3f0c10;
-  --board-gilt: #d7be8e;
-  --board-gilt-soft: rgba(215, 190, 142, 0.55);
+  --board-top: #6b181d;
+  --board-mid: #571216;
+  --board-deep: #3b0a0e;
+  --board-gilt: #d8bf8e;
+  --board-gilt-soft: rgba(216, 191, 142, 0.56);
 
-  /* Authentic Samanlı Kağıt (unbleached grayish-warm straw/newsprint paper) */
-  --paper-base: #e3dfd4;
-  --paper-warm: #dcd7cb;
-  --paper-edge: #cfc9ba;
-  --paper-back: #dfdbd0;
-  --paper-crease: rgba(94, 84, 68, 0.14);
+  /* Authentic Samanlı Kağıt (unbleached slightly grayish-warm newsprint/straw paper) */
+  --paper-base: #ddd8cc;
+  --paper-warm: #d6d0c3;
+  --paper-edge: #c9c2b2;
+  --paper-back: #dad5c8;
 
-  /* Press Inks */
-  --ink-red: #9f1c1c;
-  --ink-red-bright: #b72424;
-  --ink-red-soft: rgba(159, 28, 28, 0.12);
+  /* Press Inks (earthy brick-vermilion + charcoal black) */
+  --ink-red: #931d19;
+  --ink-red-bright: #ab241f;
+  --ink-red-soft: rgba(147, 29, 25, 0.08);
   --ink-black: #1e1d1a;
   --ink-black-soft: #3a3731;
-  --ink-muted: #5a554c;
+  --ink-muted: #575249;
   --ink-rule: rgba(30, 29, 26, 0.24);
-  --ink-rule-strong: rgba(30, 29, 26, 0.62);
+  --ink-rule-strong: rgba(30, 29, 26, 0.65);
 
   /* Back monochrome ink */
   --ink-back: #22211e;
-  --ink-back-muted: #524f49;
+  --ink-back-muted: #504d47;
 
-  /* Graphite pencil note */
-  --pencil-graphite: #3f3f3a;
-  --pencil-muted: #66655e;
-  --pencil-line: rgba(74, 72, 65, 0.22);
+  /* Crisp 2B graphite pencil note */
+  --pencil-graphite: #454540;
+  --pencil-muted: #61605a;
+  --pencil-line: rgba(74, 72, 65, 0.24);
 
-  /* Brass hardware */
-  --brass-hi: #f0dfa8;
-  --brass-mid: #c19a4f;
-  --brass-dark: #745520;
+  /* Stamped brass hardware */
+  --brass-hi: #f2e2ad;
+  --brass-mid: #bd954b;
+  --brass-dark: #6b4e1c;
 
-  /* Wood / cardboard keepsake box */
-  --box-bg: #ebe6da;
-  --box-header: #4d1316;
+  /* Keepsake cardboard box */
+  --box-bg: #e3ded2;
 }

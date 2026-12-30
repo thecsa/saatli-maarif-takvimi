@@ -6,6 +6,7 @@ import type {
   IzmirPrayerTimes,
   NextPrayerInfo,
 } from '../../core/types';
+import { IconFlip, IconScissors, IconStar } from './Icons';
 import { MoonPhaseSvg } from './MoonPhaseSvg';
 
 interface FrontLeafProps {
@@ -55,7 +56,7 @@ export function FrontLeaf({
 
   return (
     <article className="paper-leaf paper-leaf-front" aria-label={`${dates.gregorianLong} ön yüz`}>
-      <div className="paper-grain-overlay" style={{ filter: 'url(#samanli-grain)' }} aria-hidden="true" />
+      <div className="paper-grain-overlay" aria-hidden="true" />
       <div className="paper-content">
         <div className="perforation-strip" aria-hidden="true" />
 
@@ -107,6 +108,16 @@ export function FrontLeaf({
               </ul>
             </div>
 
+            {isTodayLeaf && nextPrayer && (
+              <div className="prayer-next-line">
+                <span>Sıradaki vakit:</span>
+                <strong>
+                  {nextPrayer.name}
+                  {nextPrayer.isTomorrow ? ' (yarın)' : ''} · {nextPrayer.time}
+                </strong>
+              </div>
+            )}
+
             <div className="prayer-source-box">
               <span className="prayer-source-badge">{prayerTimes.sourceLabel}</span>
               <p className="prayer-source-note">
@@ -134,7 +145,7 @@ export function FrontLeaf({
                 <div className="moon-svg-wrap">
                   <MoonPhaseSvg
                     phaseAngleDeg={astronomy.moonPhaseAngleDeg}
-                    size={70}
+                    size={72}
                     label={astronomy.moonPhaseLabel}
                   />
                 </div>
@@ -191,17 +202,18 @@ export function FrontLeaf({
             <span className="name-meaning">{content.girlName.meaning}</span>
           </div>
           <div className="name-card">
-            <span className="name-kind name-kind-boy">Erkek İsmi Önerisi</span>
+            <span className="name-kind">Erkek İsmi Önerisi</span>
             <span className="name-title">{content.boyName.name}</span>
             <span className="name-meaning">{content.boyName.meaning}</span>
           </div>
         </section>
 
-        {/* Actions */}
+        {/* Restrained stamped-ink actions */}
         <footer className="leaf-actions">
           <div className="leaf-actions-left">
             <button type="button" className="leaf-btn" onClick={onFlip}>
-              Arka Yüzü Çevir ↻
+              <IconFlip size={13} />
+              <span>Arka Yüzü Çevir</span>
             </button>
             <button
               type="button"
@@ -209,13 +221,15 @@ export function FrontLeaf({
               onClick={onToggleSave}
               aria-pressed={isSaved}
             >
-              {isSaved ? '★ Saklandı' : '☆ Sakla'}
+              <IconStar size={13} filled={isSaved} />
+              <span>{isSaved ? 'Saklandı' : 'Sakla'}</span>
             </button>
           </div>
 
           <div className="leaf-actions-right">
             <button type="button" className="leaf-btn leaf-btn-primary" onClick={onTear}>
-              {tearLabel}
+              <IconScissors size={13} />
+              <span>{tearLabel}</span>
             </button>
           </div>
         </footer>

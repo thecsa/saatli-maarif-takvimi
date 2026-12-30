@@ -1,4 +1,5 @@
 import type { CalendarDates, DayContent } from '../../core/types';
+import { IconFlip, IconStar } from './Icons';
 import { PencilNote } from './PencilNote';
 
 interface BackLeafProps {
@@ -22,7 +23,7 @@ export function BackLeaf({
 }: BackLeafProps) {
   return (
     <article className="paper-leaf paper-leaf-back" aria-label={`${dates.gregorianLong} arka yüz`}>
-      <div className="paper-grain-overlay" style={{ filter: 'url(#samanli-grain)' }} aria-hidden="true" />
+      <div className="paper-grain-overlay" aria-hidden="true" />
       <div className="back-ghost-number" aria-hidden="true">
         {dates.day}
       </div>
@@ -59,7 +60,7 @@ export function BackLeaf({
           </div>
 
           <div className="dish-grid">
-            <div>
+            <div className="dish-ingredients-col">
               <p className="dish-subhead">Malzemeler</p>
               <ul className="dish-ingredients">
                 {content.dish.ingredients.map((ing, i) => (
@@ -96,7 +97,8 @@ export function BackLeaf({
 
         <footer className="leaf-actions">
           <button type="button" className="leaf-btn" onClick={onFlip}>
-            ↺ Ön Yüze Dön
+            <IconFlip size={13} />
+            <span>Ön Yüze Dön</span>
           </button>
           <button
             type="button"
@@ -104,7 +106,8 @@ export function BackLeaf({
             onClick={onToggleSave}
             aria-pressed={isSaved}
           >
-            {isSaved ? '★ Saklananlarda' : '☆ Özel Olarak Sakla'}
+            <IconStar size={13} filled={isSaved} />
+            <span>{isSaved ? 'Saklananlarda' : 'Özel Olarak Sakla'}</span>
           </button>
         </footer>
       </div>

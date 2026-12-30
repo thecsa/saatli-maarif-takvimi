@@ -230,7 +230,7 @@ export const MONTH_07_DATA: Record<MonthDayKey, DayContent> = {
     boyName: { name: 'Mazhar', meaning: 'İyiliğe ve başarıya kavuşmuş olan.' },
     history: [
       { year: 1816, text: 'Arjantin, İspanya\'ya karşı bağımsızlığını resmen ilan etti.' },
-      { year: 1943, text: 'Müttefik Kuvvetler, İkinci Dünya Savaşı\'nda Sicilya\'ya geniş kapsamlı çıkarma başlattı.' },
+      { year: 1943, text: 'Müttefik Kuvvetler, İkinci Dünya Savaşı’nda 9 Temmuz gecesi hava indirmesiyle Sicilya çıkarmasını başlattı.' },
       { year: 1955, text: 'Nükleer silahlara karşı barış çağrısı yapan Russell-Einstein Manifestosu yayımlandı.' },
     ],
     dish: {
@@ -642,14 +642,14 @@ export const MONTH_07_DATA: Record<MonthDayKey, DayContent> = {
       { year: 1923, text: 'Türkiye Cumhuriyeti\'nin uluslararası bağımsızlık belgesi olan Lozan Barış Antlaşması imzalandı.' },
     ],
     dish: {
-      name: 'Kabak Sinkonta',
+      name: 'Zeytinyağlı Kabak Çiçeği Kızartması',
       season: 'Yaz',
-      prepTime: '45 dk',
-      ingredients: ['3 adet taze kabak', '2 adet kuru soğan', '3 diş sarımsak', '1 yemek kaşığı domates salçası', 'Yarım çay bardağı zeytinyağı', 'Tuz ve karabiber'],
+      prepTime: '30 dk',
+      ingredients: ['3 adet taze sakız kabağı', '1 demet dereotu', '1 su bardağı yoğurt', '2 yemek kaşığı un', '3 yemek kaşığı zeytinyağı', 'Tuz ve pul biber'],
       steps: [
-        'Kabakları yarım ay şeklinde, soğanları piyazlık doğrayın.',
-        'Zeytinyağı, salça, sarımsak, tuz ve karabiberi bir kâsede karıştırıp sebzelerle harmanlayın.',
-        'Fırın tepsisine yayıp üzeri kızarana ve kabaklar yumuşayana dek pişirin.',
+        'Kabakları ince halka doğrayıp hafif tuzlayarak unlayın.',
+        'Isıtılmış zeytinyağında her iki yüzü altın sarısı olana dek kızartıp kağıt havluya alın.',
+        'Süzme yoğurt, dereotu ve pul biber eşliğinde ılık servis edin.',
       ],
     },
     bookQuote: {

@@ -1,3 +1,5 @@
+import { IconBox, IconSpeakerOff, IconSpeakerOn } from './Icons';
+
 interface TopToolbarProps {
   archiveCount: number;
   soundEnabled: boolean;
@@ -26,10 +28,12 @@ export function TopToolbar({
           aria-pressed={soundEnabled}
           title={soundEnabled ? 'Kağıt seslerini kapat' : 'Kağıt seslerini aç'}
         >
-          <span>{soundEnabled ? '🔊 Ses Açık' : '🔇 Sessiz'}</span>
+          {soundEnabled ? <IconSpeakerOn size={14} /> : <IconSpeakerOff size={14} />}
+          <span>{soundEnabled ? 'Ses Açık' : 'Sessiz'}</span>
         </button>
 
         <button type="button" className="tool-btn" onClick={onOpenArchive}>
+          <IconBox size={14} />
           <span>Saklanan Yapraklar</span>
           <span className="tool-btn-count">{archiveCount}</span>
         </button>

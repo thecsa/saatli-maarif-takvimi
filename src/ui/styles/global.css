@@ -15,10 +15,9 @@ body {
   font-family: var(--font-display);
   color: var(--ink-black);
   background:
-    radial-gradient(ellipse 90% 75% at 50% 18%, rgba(255, 250, 238, 0.45), transparent 62%),
-    radial-gradient(ellipse 110% 100% at 50% 100%, rgba(78, 66, 52, 0.28), transparent 65%),
+    radial-gradient(ellipse 92% 72% at 50% 16%, rgba(255, 250, 238, 0.36), transparent 62%),
+    radial-gradient(ellipse 110% 100% at 50% 100%, rgba(72, 60, 46, 0.32), transparent 68%),
     linear-gradient(175deg, var(--wall-light) 0%, var(--wall-mid) 58%, var(--wall-shadow) 100%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   font-feature-settings: 'tnum' 1, 'lnum' 1;
 }

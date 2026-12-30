@@ -218,8 +218,8 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
   const tearLabel = isViewingArchive
     ? 'Arşivden Kapat'
     : pendingDates.length > 0
-      ? 'Yaprağı Kopar ve Sonrakine Geç ✂'
-      : 'Yaprağı Kopar ve Sakla ✂';
+      ? 'Yaprağı Kopar ve Sonrakine Geç'
+      : 'Yaprağı Kopar ve Sakla';
 
   const handlePrimaryAction = () => {
     if (isViewingArchive) {
@@ -266,8 +266,9 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
       {!isViewingArchive && pendingDates.length > 0 && (
         <div className="status-banner" role="status">
           <span>
-            Dünden koparılmayı <strong>bekleyen {pendingDates.length} yaprak</strong> var. İsterseniz
-            tek tek okuyup koparın, isterseniz bugüne geçin.
+            {pendingDates.length === 1 ? 'Dünden' : 'Geçmiş günlerden'} koparılmayı{' '}
+            <strong>bekleyen {pendingDates.length} yaprak</strong> var. İsterseniz tek tek okuyup
+            koparın, isterseniz bugüne geçin.
           </span>
           <button type="button" className="status-banner-btn" onClick={handleTearAllToToday}>
             Bugüne Kadar Kopar ve Sakla

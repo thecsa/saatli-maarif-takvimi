@@ -243,7 +243,7 @@ export const MONTH_06_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'Dağa taşa bakarsın, Allah’ın gücünü unutmazsın. Ormanların yeşili, dağların esintisi yüreğini temizler.',
+      text: 'Dağa taşa bakarsın, Allah’ın gücünü unutmazsın. Ormanların yeşili, yaylaların esintisi yüreğini temizler.',
       book: 'Devlet Ana',
       author: 'Kemal Tahir',
     },
@@ -1015,7 +1015,7 @@ export const MONTH_06_DATA: Record<MonthDayKey, DayContent> = {
     history: [
       {
         year: 1921,
-        text: 'Zonguldak ve Sakarya çevresinde Millî Mücadele zaferleriyle işgal sona erdirildi.',
+        text: 'Zonguldak ve Adapazarı işgalden kurtarıldı.',
       },
       {
         year: 1934,
@@ -1023,7 +1023,7 @@ export const MONTH_06_DATA: Record<MonthDayKey, DayContent> = {
       },
       {
         year: 1940,
-        text: 'Ankara’da Devlet Opera ve Balesi ilk resmi temsilini Mozart’ın eseriyle gerçekleştirdi.',
+        text: 'Ankara Devlet Konservatuvarı Tatbikat Sahnesi, Mozart’ın “Bastien ile Bastienne” operasıyla ilk resmî opera temsilini verdi.',
       },
     ],
     dish: {

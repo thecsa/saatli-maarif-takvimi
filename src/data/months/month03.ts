@@ -366,7 +366,7 @@ export const MONTH_03_DATA: Record<MonthDayKey, DayContent> = {
     history: [
       {
         year: 1403,
-        text: 'Osmanlı padişahı Yıldırım Bayezid, Ankara Savaşı’ndan bir yıl sonra Akşehir’de vefat etti.',
+        text: 'Osmanlı padişahı Yıldırım Bayezid, Ankara Savaşı’nın ertesi yılında (yaklaşık yedi ay sonra) Akşehir’de vefat etti.',
       },
       {
         year: 1917,
@@ -1271,7 +1271,7 @@ export const MONTH_03_DATA: Record<MonthDayKey, DayContent> = {
     history: [
       {
         year: 1961,
-        text: 'Uluslararası Tiyatro Enstitüsü tarafından 27 Mart Dünya Tiyatrolar Günü ilan edildi.',
+        text: 'Uluslararası Tiyatro Enstitüsü tarafından 27 Mart Dünya Tiyatro Günü ilan edildi (ilk kutlama 1962’de yapıldı).',
       },
       {
         year: 1845,

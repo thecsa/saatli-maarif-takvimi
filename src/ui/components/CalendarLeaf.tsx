@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type {
   CalendarDates,
   DayContent,
@@ -31,14 +32,15 @@ interface CalendarLeafProps {
 }
 
 export function CalendarLeaf(props: CalendarLeafProps) {
+  // Subtle dynamic pad thickness reflecting remaining leaves in the calendar year (4px..14px)
+  const ratio = Math.max(0, Math.min(1, props.dates.daysRemaining / props.dates.daysInYear));
+  const stackDepthPx = Math.round(4 + ratio * 10);
+  const stackStyle = { '--stack-depth': `${stackDepthPx}px` } as CSSProperties;
+
   return (
-    <div className={`leaf-pad-wrap${props.isTearing ? ' is-tearing' : ''}`}>
-      {/* Visual stack showing remaining pad paper thickness */}
-      <div className="leaf-stack-layers" aria-hidden="true">
-        <div className="leaf-stack-layer" />
-        <div className="leaf-stack-layer" />
-        <div className="leaf-stack-layer" />
-      </div>
+    <div className={`leaf-pad-wrap${props.isTearing ? ' is-tearing' : ''}`} style={stackStyle}>
+      {/* Flush sheared cut-paper stack showing remaining thickness of the calendar block */}
+      <div className="leaf-stack-layers" aria-hidden="true" />
 
       <div className={`leaf-flipper${props.isFlipped ? ' is-flipped' : ''}`}>
         <FrontLeaf

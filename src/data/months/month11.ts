@@ -246,7 +246,7 @@ export const MONTH_11_DATA: Record<MonthDayKey, DayContent> = {
     monthDayKey: '11-10',
     dayQuote: 'Bazı vedalar sessizdir; saat dokuzu beş geçe bütün bir ülkenin kalbi aynı saygıyla durur.',
     girlName: { name: 'Şevval', meaning: 'Hicri takvimin onuncu ayı; aydınlık ve bayram sevincini çağrıştıran ad.' },
-    boyName: { name: 'Uygur', meaning: 'Uygar, köklü kültür sahibi, bilgili ve zarif kimse.' },
+    boyName: { name: 'Uygur', meaning: 'Köklü Türk topluluklarından Uygurların adı; aynı zamanda uygar ve kültür sahibi kimse.' },
     history: [
       { year: 1938, text: 'Türkiye Cumhuriyeti’nin kurucusu Mustafa Kemal Atatürk, saat 09.05’te Dolmabahçe Sarayı’nda ebediyete intikal etti.' },
       { year: 1444, text: 'Osmanlı ordusu, Sultan II. Murad komutasında Varna Savaşı’nda kesin bir zafer kazandı.' },

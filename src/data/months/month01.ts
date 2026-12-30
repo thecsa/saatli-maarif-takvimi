@@ -15,7 +15,7 @@ export const MONTH_01_DATA: Record<MonthDayKey, DayContent> = {
     history: [
       {
         year: -45,
-        text: 'Roma İmparatoru Jül Sezar tarafından hazırlatılan Jülyen takvimi yürürlüğe girdi.',
+        text: 'Roma diktatörü Jül Sezar tarafından hazırlatılan Jülyen takvimi yürürlüğe girdi.',
       },
       {
         year: 1926,
@@ -46,7 +46,7 @@ export const MONTH_01_DATA: Record<MonthDayKey, DayContent> = {
       ],
     },
     bookQuote: {
-      text: 'Zaman, ne tam anlamıyla geçmişte ne de gelecekte yaşar; insan onu ancak bugünün içinde duyumsar.',
+      text: 'Saatlerin kendisi bir mekân, yürüyüşü bir zaman, ayarı bir insandır.',
       book: 'Saatleri Ayarlama Enstitüsü',
       author: 'Ahmet Hamdi Tanpınar',
     },
@@ -523,7 +523,7 @@ export const MONTH_01_DATA: Record<MonthDayKey, DayContent> = {
     monthDayKey: '01-12',
     dayQuote: 'Eski defterleri öfkeyle değil, öğrendiklerimizi hatırlamak için açarız.',
     girlName: {
-      name: 'Amina',
+      name: 'Âmine',
       meaning: 'Güven veren, gönlü sakin ve huzurlu kişi.',
     },
     boyName: {
