@@ -47,3 +47,17 @@ Bağımsız bir `Design Spec Reviewer` alt ajanı tasarım dokümanını inceled
 3. **366 günlük doğrulama ve telif/alıntı sınırı:** Kişisel yerel kullanım için Türk ve dünya edebiyatından kısa (1–3 cümle) yazar/kitap bilgili alıntılar serbest; doğrulanmamış alıntı/olay eklenmeyecek, isteğe bağlı kaynak referansı alanı desteklenecek.
 4. **Tekrarsızlık ve arama kapsamı:** Yemekler (366), kitap alıntıları (366), ön yüz günün sözleri (366) ve kız/erkek bebek isimleri (366 + 366) yıl boyunca tekrarsız olacak; arama indeksi ön yüz günün sözünü, bebek isim anlamlarını ve halk takvimi notlarını da kapsayacak.
 5. **`?mode=widget` biçimi:** İlk sürümde ~320×420 px kompakt kart (tarih + Hicri/Rumi, ay SVG + Türkçe adı + %, güneş doğuş/batış, sıradaki namaz vakti, tam yaprak bağlantısı); varsayılan opak samanlı kağıt, gelecekteki masaüstü bindirmeleri için `?bg=transparent` desteği.
+
+---
+
+## Kayıt 3 — 30 Aralık 2026: İskelet, Gerçek CC0 SFX, Çekirdek Motor (Kırmızı→Yeşil TDD)
+
+### Gerçekleştirilen Adımlar
+- **Uygulama Planı:** `docs/superpowers/plans/2026-12-30-saatli-maarif-takvimi.md` oluşturuldu.
+- **Canlı API Doğrulaması:** `https://ezanvakti.emushaf.net/vakitler/9560` (İzmir Merkez, Diyanet kaynaklı) uç noktasının `HTTP/2 200` ve `access-control-allow-origin: *` ile çalıştığı canlı doğrulandı.
+- **Gerçek CC0 Ses Efektleri:** Sentetik beyaz gürültü yerine **BigSoundBank** stüdyo kayıtları indirildi ve `ffmpeg` ile `-55dB` sessizlik kırpma + loudness normalizasyonu yapılarak MP3 ve OGG olarak paketlendi:
+  - `paper-tear.{mp3,ogg}` — *Torn paper #2* (Joseph Sardin & Axeline T., 0.57s, 48 kHz, CC0)
+  - `page-flip.{mp3,ogg}` — *Turned Page* (David Greck, 0.41s, 48 kHz, CC0)
+- **Kırmızı→Yeşil TDD Yakalaması (Rumi Yılbaşı):** İlk test çalıştırmasında `date.test.ts` içinde geleneksel Rumi yılının `1 Mart` (14 Mart Miladi) tarihinde döndüğü yakalandı (`2026-03-10` → `25 Şubat 1441`, `2026-03-14` → `1 Mart 1442`). Aynı anda `folkCalendar.ts` içinde `1 Kanunusani` tarihi `01-13` yerine doğru karşılığı olan `01-14`'e düzeltildi.
+- **Test Durumu (Çekirdek + Varlıklar + Ses + Widget):** Tüm testler kırmızıdan yeşile geçti (`35/35` çekirdek + varlık testi, `6/6` ses ve widget testi).
+- **366 Günlük Türkçe Veri Seti:** Çakışmaları önlemek için ayrık bebek ismi baş harf kovaları, ayrık bölgesel yemek temaları ve ayrık yazar havuzlarıyla **6 paralel alt ajan** (`Months 01-02` … `Months 11-12 Curator`) görevlendirildi. Bugünün (`12-30`) yaprağına kullanıcının çocukluk anıları özellikle yerleştirildi: *Hünkar Beğendi*, *Ece*, *Yiğit*. `09-09` gününe *İzmir'in Kurtuluşu (1922)* eklendi.

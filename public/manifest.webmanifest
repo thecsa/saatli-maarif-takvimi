@@ -1,0 +1,17 @@
+{
+  "name": "Saatli Maarif Takvimi — İzmir",
+  "short_name": "Saatli Maarif",
+  "description": "İzmir için nostaljik, çevrimdışı öncelikli dijital Saatli Maarif Takvimi",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#c5bdb0",
+  "theme_color": "#5E1418",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
