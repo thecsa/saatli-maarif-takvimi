@@ -53,6 +53,7 @@ export function CalendarLeaf(props: CalendarLeafProps) {
           isSaved={props.isSaved}
           isTodayLeaf={props.isTodayLeaf}
           isLiveSky={props.isLiveSky}
+          isHidden={props.isFlipped}
           tearLabel={props.tearLabel}
           onToggleLiveSky={props.onToggleLiveSky}
           onFlip={props.onFlip}
@@ -64,6 +65,7 @@ export function CalendarLeaf(props: CalendarLeafProps) {
           content={props.content}
           note={props.note}
           isSaved={props.isSaved}
+          isHidden={!props.isFlipped}
           onNoteChange={props.onNoteChange}
           onFlip={props.onFlip}
           onToggleSave={props.onToggleSave}

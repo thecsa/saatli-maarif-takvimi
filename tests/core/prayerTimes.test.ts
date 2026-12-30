@@ -124,4 +124,16 @@ describe('hybrid İzmir Diyanet prayer times', () => {
     expect(lateNight.name).toBe('İmsak');
     expect(lateNight.isTomorrow).toBe(true);
   });
+
+  it('skips network fetch for older archived past dates outside the rolling Diyanet window', async () => {
+    const storage = createMemoryStorage();
+    const fetchMock = vi.fn();
+    const result = await getIzmirPrayerTimes('2024-05-10', {
+      fetchImpl: fetchMock as unknown as typeof fetch,
+      storage,
+      todayKey: '2026-12-30',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(result.source).toBe('astronomical');
+  });
 });

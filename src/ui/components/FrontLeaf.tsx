@@ -23,6 +23,7 @@ interface FrontLeafProps {
   onFlip: () => void;
   onTear: () => void;
   onToggleSave: () => void;
+  isHidden?: boolean;
   tearLabel: string;
 }
 
@@ -36,6 +37,7 @@ export function FrontLeaf({
   isSaved,
   isTodayLeaf,
   isLiveSky,
+  isHidden = false,
   onToggleLiveSky,
   onFlip,
   onTear,
@@ -55,7 +57,12 @@ export function FrontLeaf({
     dates.isWeekend || folkEvents.some((e) => e.kind === 'holiday' || e.kind === 'izmir');
 
   return (
-    <article className="paper-leaf paper-leaf-front" aria-label={`${dates.gregorianLong} ön yüz`}>
+    <article
+      className="paper-leaf paper-leaf-front"
+      aria-label={`${dates.gregorianLong} ön yüz`}
+      aria-hidden={isHidden}
+      inert={isHidden || undefined}
+    >
       <div className="paper-grain-overlay" aria-hidden="true" />
       <div className="paper-content">
         <div className="perforation-strip" aria-hidden="true" />

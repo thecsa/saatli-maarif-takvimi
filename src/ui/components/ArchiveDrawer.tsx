@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { getDayContent, searchArchiveContent } from '../../core/contentStore';
-import { getCalendarDates, isFutureDate } from '../../core/date';
+import { getCalendarDates, isFutureDate, isValidDateKey } from '../../core/date';
 import type { ArchiveFilter, ArchiveState, DateKey } from '../../core/types';
 import { IconDownload, IconUpload } from './Icons';
 
@@ -62,7 +62,13 @@ export function ArchiveDrawer({
     : filteredDates.map((d) => ({ dateKey: d }));
 
   const handleJump = () => {
-    if (!jumpDate) return;
+    if (!jumpDate || !isValidDateKey(jumpDate)) {
+      setBackupFeedback({
+        ok: false,
+        message: 'Lütfen geçerli bir tarih girin.',
+      });
+      return;
+    }
     if (isFutureDate(jumpDate, today)) {
       setBackupFeedback({
         ok: false,

@@ -94,5 +94,27 @@ describe('Saatli Maarif Takvimi App integration', () => {
     expect(screen.getAllByText(/30 Aralık 2026/i).length).toBeGreaterThanOrEqual(1);
     const dateInput = screen.getByLabelText(/Geçmiş bir tarihe git/i) as HTMLInputElement;
     expect(dateInput.max).toBe('2026-12-30');
+
+    // Clicking today inside ArchiveDrawer when today is already torn should open today's leaf!
+    fireEvent.click(screen.getByRole('button', { name: /Hünkar Beğendi/i }));
+    expect(document.querySelector('.front-day-number')?.textContent).toBe('30');
+  });
+
+  it('preserves trailing spaces and newlines while typing in PencilNote and hides inactive flip side', () => {
+    const fixedNow = new Date(2026, 11, 30, 14, 0, 0);
+    const { container } = render(<App nowProvider={() => fixedNow} disableNetworkFetch={true} />);
+
+    // Back leaf should be hidden from keyboard/AT before flipping
+    expect(container.querySelector('.paper-leaf-back')?.getAttribute('aria-hidden')).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: /Arka Yüzü Çevir/i }));
+    expect(container.querySelector('.paper-leaf-front')?.getAttribute('aria-hidden')).toBe('true');
+    expect(container.querySelector('.paper-leaf-back')?.getAttribute('aria-hidden')).toBe('false');
+
+    const noteArea = screen.getByLabelText(/Kurşun Kalem Notu/i) as HTMLTextAreaElement;
+    fireEvent.change(noteArea, { target: { value: 'Bugün hava güzel ' } });
+    expect(noteArea.value).toBe('Bugün hava güzel ');
+    fireEvent.change(noteArea, { target: { value: 'Satır 1\n' } });
+    expect(noteArea.value).toBe('Satır 1\n');
   });
 });

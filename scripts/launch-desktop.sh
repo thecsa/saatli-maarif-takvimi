@@ -26,11 +26,11 @@ if ! curl -fsS "$URL" >/dev/null 2>&1; then
 fi
 
 if command -v chromium >/dev/null 2>&1; then
-  exec chromium --app="$URL" --window-size=980,960 --class=SaatliMaarifTakvimi
+  chromium --app="$URL" --window-size=980,960 --class=SaatliMaarifTakvimi
 elif command -v google-chrome >/dev/null 2>&1; then
-  exec google-chrome --app="$URL" --window-size=980,960 --class=SaatliMaarifTakvimi
+  google-chrome --app="$URL" --window-size=980,960 --class=SaatliMaarifTakvimi
 elif command -v xdg-open >/dev/null 2>&1; then
-  exec xdg-open "$URL"
+  xdg-open "$URL"
 else
   echo "Uygun tarayıcı bulunamadı. Lütfen şu adresi açın: $URL"
   exit 1

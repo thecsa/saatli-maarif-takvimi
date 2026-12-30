@@ -67,16 +67,28 @@ export function getLocalTodayDateKey(now: Date = new Date()): DateKey {
   return toDateKey(now);
 }
 
-export function parseDateKey(key: DateKey): { year: number; month: number; day: number } {
+export function isValidDateKey(key: unknown): key is DateKey {
+  if (typeof key !== 'string') return false;
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
-  if (!match) {
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  return (
+    d.getUTCFullYear() === year &&
+    d.getUTCMonth() + 1 === month &&
+    d.getUTCDate() === day
+  );
+}
+
+export function parseDateKey(key: DateKey): { year: number; month: number; day: number } {
+  if (!isValidDateKey(key)) {
     throw new Error(`Geçersiz tarih anahtarı: ${key}`);
   }
-  return {
-    year: Number(match[1]),
-    month: Number(match[2]),
-    day: Number(match[3]),
-  };
+  const [y, m, d] = key.split('-').map(Number);
+  return { year: y, month: m, day: d };
 }
 
 export function toMonthDayKey(key: DateKey): MonthDayKey {

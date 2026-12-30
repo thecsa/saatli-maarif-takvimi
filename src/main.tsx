@@ -16,15 +16,20 @@ import { App } from './ui/App';
 import { WidgetView } from './widget/WidgetView';
 
 function WidgetBootstrap({ transparent }: { transparent: boolean }) {
-  const now = new Date();
-  const today = getLocalTodayDateKey(now);
-  const nowHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const [tick, setTick] = useState(() => new Date());
+  const today = getLocalTodayDateKey(tick);
+  const nowHHMM = `${String(tick.getHours()).padStart(2, '0')}:${String(tick.getMinutes()).padStart(2, '0')}`;
   const [prayerTimes, setPrayerTimes] = useState(() => calculateOfflineIzmirPrayerTimes(today));
+
+  useEffect(() => {
+    const id = window.setInterval(() => setTick(new Date()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     document.body.classList.add('widget-body');
     let active = true;
-    void getIzmirPrayerTimes(today).then((res) => {
+    void getIzmirPrayerTimes(today, { todayKey: today }).then((res) => {
       if (active) setPrayerTimes(res);
     });
     return () => {

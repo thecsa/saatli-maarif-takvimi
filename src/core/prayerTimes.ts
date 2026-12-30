@@ -1,6 +1,6 @@
 import { CalculationMethod, Coordinates, Madhab, PrayerTimes } from 'adhan';
 import { IZMIR_COORDS } from './astronomy';
-import { parseDateKey } from './date';
+import { diffDays, parseDateKey } from './date';
 import type {
   DateKey,
   IzmirPrayerTimes,
@@ -105,11 +105,17 @@ export async function getIzmirPrayerTimes(
     fetchImpl?: typeof fetch;
     storage?: StorageLike;
     timeoutMs?: number;
+    todayKey?: DateKey;
   },
 ): Promise<IzmirPrayerTimes> {
   const storage = deps?.storage ?? (typeof localStorage !== 'undefined' ? localStorage : undefined);
   const cached = getCachedIzmirPrayerTimes(dateKey, storage);
   if (cached) return cached;
+
+  // ezanvakti serves a rolling ~30-day forward window; skip network fetch for older past dates.
+  if (deps?.todayKey && diffDays(dateKey, deps.todayKey) > 2) {
+    return calculateOfflineIzmirPrayerTimes(dateKey);
+  }
 
   const fetchImpl = deps?.fetchImpl ?? (typeof fetch !== 'undefined' ? fetch : undefined);
   if (!fetchImpl) {

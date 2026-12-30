@@ -1,4 +1,4 @@
-import { addDays, diffDays } from './date';
+import { addDays, diffDays, isValidDateKey } from './date';
 import type {
   ArchiveBackupPayload,
   ArchiveState,
@@ -7,8 +7,6 @@ import type {
 } from './types';
 
 export const STORAGE_KEY = 'saatli-maarif:archive:v1';
-
-const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function createDefaultState(today: DateKey): ArchiveState {
   return {
@@ -26,7 +24,7 @@ function sanitizeDateList(input: unknown): DateKey[] {
   if (!Array.isArray(input)) return [];
   const unique = new Set<DateKey>();
   for (const item of input) {
-    if (typeof item === 'string' && DATE_KEY_RE.test(item)) {
+    if (isValidDateKey(item)) {
       unique.add(item);
     }
   }
@@ -37,8 +35,8 @@ function sanitizeNotes(input: unknown): Record<DateKey, string> {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
   const result: Record<DateKey, string> = {};
   for (const [k, v] of Object.entries(input as Record<string, unknown>)) {
-    if (DATE_KEY_RE.test(k) && typeof v === 'string' && v.trim().length > 0) {
-      result[k] = v.trim();
+    if (isValidDateKey(k) && typeof v === 'string' && v.trim().length > 0) {
+      result[k] = v;
     }
   }
   return result;
@@ -49,15 +47,13 @@ function normalizeState(raw: unknown, fallbackToday: DateKey): ArchiveState | nu
   const obj = raw as Record<string, unknown>;
   if (obj.version !== 1) return null;
 
-  const initializedDateKey =
-    typeof obj.initializedDateKey === 'string' && DATE_KEY_RE.test(obj.initializedDateKey)
-      ? obj.initializedDateKey
-      : fallbackToday;
+  const initializedDateKey = isValidDateKey(obj.initializedDateKey)
+    ? obj.initializedDateKey
+    : fallbackToday;
 
-  const lastTornDateKey =
-    typeof obj.lastTornDateKey === 'string' && DATE_KEY_RE.test(obj.lastTornDateKey)
-      ? obj.lastTornDateKey
-      : null;
+  const lastTornDateKey = isValidDateKey(obj.lastTornDateKey)
+    ? obj.lastTornDateKey
+    : null;
 
   return {
     version: 1,
@@ -174,12 +170,12 @@ export function setLeafNote(
   dateKey: DateKey,
   text: string,
 ): ArchiveState {
-  const trimmed = text.trim();
   const nextNotes = { ...state.notes };
-  if (trimmed.length === 0) {
+  if (text.trim().length === 0) {
     delete nextNotes[dateKey];
   } else {
-    nextNotes[dateKey] = trimmed;
+    // Preserve raw spaces/newlines so controlled textarea never swallows keystrokes.
+    nextNotes[dateKey] = text;
   }
   return {
     ...state,

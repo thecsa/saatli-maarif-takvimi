@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   exportArchiveBackup,
   getActiveWallDate,
@@ -30,6 +30,8 @@ import { SvgFilters } from './components/SvgFilters';
 import { TopToolbar } from './components/TopToolbar';
 import { WallBackboard } from './components/WallBackboard';
 
+const DEFAULT_NOW_PROVIDER = () => new Date();
+
 interface AppProps {
   nowProvider?: () => Date;
   disableNetworkFetch?: boolean;
@@ -39,11 +41,20 @@ function getHHMM(d: Date): string {
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
-export function App({ nowProvider = () => new Date(), disableNetworkFetch = false }: AppProps) {
+export function App({ nowProvider = DEFAULT_NOW_PROVIDER, disableNetworkFetch = false }: AppProps) {
   const initialNow = nowProvider();
   const [today, setToday] = useState<DateKey>(() => getLocalTodayDateKey(initialNow));
   const [currentHHMM, setCurrentHHMM] = useState<string>(() => getHHMM(initialNow));
   const [newDayNotice, setNewDayNotice] = useState<DateKey | null>(null);
+  const tearTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (tearTimerRef.current !== null) {
+        window.clearTimeout(tearTimerRef.current);
+      }
+    };
+  }, []);
 
   const [archive, setArchive] = useState<ArchiveState>(() =>
     loadArchiveState(localStorage, getLocalTodayDateKey(initialNow)),
@@ -78,14 +89,14 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
 
     if (disableNetworkFetch) return;
 
-    void getIzmirPrayerTimes(viewingDate).then((result) => {
+    void getIzmirPrayerTimes(viewingDate, { todayKey: today }).then((result) => {
       if (active) setPrayerTimes(result);
     });
 
     return () => {
       active = false;
     };
-  }, [viewingDate, disableNetworkFetch]);
+  }, [viewingDate, today, disableNetworkFetch]);
 
   // Watch clock & midnight rollover gracefully every 30s
   useEffect(() => {
@@ -164,10 +175,11 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
     }
 
     setIsTearing(true);
-    window.setTimeout(() => {
+    tearTimerRef.current = window.setTimeout(() => {
       setArchive((prev) => tearLeaf(prev, viewingDate));
       setSelectedArchiveDate(null);
       setIsTearing(false);
+      tearTimerRef.current = null;
     }, 520);
   };
 
@@ -182,7 +194,9 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
     if (isFutureDate(dateKey, today)) return;
     setIsFlipped(false);
     setIsLiveSky(false);
-    setSelectedArchiveDate(dateKey === activeWallDate && pendingDates.length === 0 ? null : dateKey);
+    const shouldStayOnWall =
+      dateKey === activeWallDate && pendingDates.length === 0 && !isTodayTorn(archive, today);
+    setSelectedArchiveDate(shouldStayOnWall ? null : dateKey);
   };
 
   const handleExportBackup = () => {
@@ -193,7 +207,7 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
     a.href = url;
     a.download = `saatli-maarif-yedek-${today}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   const handleImportBackup = (rawJson: string): { ok: boolean; message: string } => {
@@ -254,6 +268,7 @@ export function App({ nowProvider = () => new Date(), disableNetworkFetch = fals
               setToday(newDayNotice);
               setNewDayNotice(null);
               setSelectedArchiveDate(null);
+              setIsLiveSky(false);
               setIsFlipped(false);
             }}
           >

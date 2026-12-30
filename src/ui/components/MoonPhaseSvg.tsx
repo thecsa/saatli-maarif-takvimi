@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { computeMoonSvgPath } from '../../core/astronomy';
 
 interface MoonPhaseSvgProps {
@@ -20,9 +21,10 @@ function LunarMaria() {
 }
 
 export function MoonPhaseSvg({ phaseAngleDeg, size = 76, label }: MoonPhaseSvgProps) {
+  const uid = useId().replace(/:/g, '');
   const r = 40;
   const { litPath, isFull, isNew } = computeMoonSvgPath(phaseAngleDeg, r);
-  const clipId = `moon-clip-${Math.round(phaseAngleDeg * 10)}-${size}`;
+  const clipId = `moon-clip-${uid}`;
   const fullDiscPath = `M ${r} 0 A ${r} ${r} 0 1 1 ${r} ${2 * r} A ${r} ${r} 0 1 1 ${r} 0 Z`;
   const activeLitPath = isFull ? fullDiscPath : litPath;
 

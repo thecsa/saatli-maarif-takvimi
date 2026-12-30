@@ -93,3 +93,18 @@ Bağımsız bir `Design Spec Reviewer` alt ajanı tasarım dokümanını inceled
 ### 2. İterasyon Bulguları (7 Güncel PNG İncelendi)
 - **İyi olanlar:** Samanlı kağıt dokusu, tırtıllı koparma çizgisi, pirinç donanım, çizgi SVG ikonlar, hizalı ay mariaları, `ÂÎÛâîû` dahil eksiksiz Excalifont, çizgiye tam oturan kuru 2B grafit notu, ıstampa damgalı arşiv kartları, sade `320px` widget ve `440px` dar görünüm beklenen sıcak nostalji seviyesine ulaştı.
 - **Son rötuşlar:** Tam sayfa ekran görüntüsünde alt şeritte dikiş oluşturmaması için `body` sabit arka plan ayarı kaldırılıp `.app-shell::before` katmanı `position: absolute` yapıldı; `12-30` tarihindeki düz tırnak (`"`) tipografik `”` ile değiştirildi.
+
+---
+
+## Kayıt 6 — 30 Aralık 2026: Son Bağımsız İnceleme ve Kapanış Doğrulaması
+
+`Final Code & Spec Reviewer` alt ajanı tüm depoyu tasarım dokümanına karşı denetledi. Yakalanan ve kırmızı→yeşil regresyon testleriyle kapatılan hatalar:
+1. **`PencilNote` yazarken boşluk/yeni satır yutulması:** `setLeafNote` her tuş vuruşunda `trim()` yaptığı için kontrollü `<textarea>` sondaki boşluğu/enter'ı siliyordu. Ham boşluk/satır sonu korunarak düzeltildi; yalnızca tamamen boş notlar siliniyor.
+2. **`scripts/launch-desktop.sh` arka plan sunucusu sızıntısı:** `exec chromium` nedeniyle `EXIT` tuzağı çalışmıyordu; `exec` kaldırıldı.
+3. **Bugünün yaprağı koparıldıktan sonra arşivden bugüne tıklanınca açılmaması:** `handleSelectDate` içine `!isTodayTorn(archive, today)` kontrolü eklendi.
+4. **Geçersiz takvim tarihleri (`2026-02-30`, `2026-13-45`):** `isValidDateKey` ile `Date.UTC` gidiş-dönüş doğrulaması eklendi.
+5. **Çevrilmiş yaprağın gizli yüzüne klavyeyle odaklanılması:** Aktif olmayan yüze `aria-hidden` ve `inert` eklendi.
+6. **Eski arşiv tarihlerinde gereksiz Diyanet API isteği:** 2 günden eski tarihlerde ağ çağrısı atlanarak doğrudan çevrimdışı astronomik hesaba düşülüyor.
+7. **Yaşam döngüsü & erişilebilirlik:** `DEFAULT_NOW_PROVIDER` sabitlendi, `WidgetBootstrap` 30 saniyelik yenileme zamanlayıcısı aldı, `MoonPhaseSvg` kimlikleri `useId()` oldu, `URL.revokeObjectURL` 1 sn ertelendi, koparma zamanlayıcısı unmount'ta temizlendi, `icon.svg` ölü elemanı temizlendi, `.pencil-note-wrap` bütünüyle `-0.25°` eğilerek satır çizgileriyle yazı hizası korundu.
+
+Tüm kontroller (`typecheck`, `vitest`, `vite build`, `playwright test`, `bash -n`) sıfır hatayla geçti ve proje kullanıma hazır.

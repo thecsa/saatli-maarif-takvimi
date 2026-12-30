@@ -77,12 +77,37 @@ describe('archive store and tear-off ritual', () => {
     expect(state.savedDateKeys).toEqual([]);
 
     state = setLeafNote(state, '2026-12-30', '  Akşam dışarı çıkıp aya baktık!  ');
-    expect(state.notes['2026-12-30']).toBe('Akşam dışarı çıkıp aya baktık!');
+    expect(state.notes['2026-12-30']).toBe('  Akşam dışarı çıkıp aya baktık!  ');
+    // Trailing spaces and newlines must stay intact while typing in a controlled textarea
+    state = setLeafNote(state, '2026-12-30', 'Merhaba ');
+    expect(state.notes['2026-12-30']).toBe('Merhaba ');
+    state = setLeafNote(state, '2026-12-30', 'Satır 1\n');
+    expect(state.notes['2026-12-30']).toBe('Satır 1\n');
     state = setLeafNote(state, '2026-12-30', '   ');
     expect(state.notes['2026-12-30']).toBeUndefined();
 
     state = setSoundEnabled(state, false);
     expect(state.soundEnabled).toBe(false);
+  });
+
+  it('rejects impossible calendar dates like 2026-02-30 in corrupted storage and backups', () => {
+    const storage = createMemoryStorage();
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        initializedDateKey: '2026-12-30',
+        lastTornDateKey: null,
+        tornDateKeys: ['2026-02-30', '2026-13-45', '2026-12-29'],
+        savedDateKeys: ['2026-02-30'],
+        notes: { '2026-02-30': 'geçersiz', '2026-12-29': 'geçerli' },
+        soundEnabled: true,
+      }),
+    );
+    const loaded = loadArchiveState(storage, '2026-12-30');
+    expect(loaded.tornDateKeys).toEqual(['2026-12-29']);
+    expect(loaded.savedDateKeys).toEqual([]);
+    expect(loaded.notes).toEqual({ '2026-12-29': 'geçerli' });
   });
 
   it('recovers cleanly from corrupted localStorage JSON', () => {

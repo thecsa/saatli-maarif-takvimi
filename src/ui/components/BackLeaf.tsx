@@ -7,6 +7,7 @@ interface BackLeafProps {
   content: DayContent;
   note: string;
   isSaved: boolean;
+  isHidden?: boolean;
   onNoteChange: (next: string) => void;
   onFlip: () => void;
   onToggleSave: () => void;
@@ -17,12 +18,18 @@ export function BackLeaf({
   content,
   note,
   isSaved,
+  isHidden = false,
   onNoteChange,
   onFlip,
   onToggleSave,
 }: BackLeafProps) {
   return (
-    <article className="paper-leaf paper-leaf-back" aria-label={`${dates.gregorianLong} arka yüz`}>
+    <article
+      className="paper-leaf paper-leaf-back"
+      aria-label={`${dates.gregorianLong} arka yüz`}
+      aria-hidden={isHidden}
+      inert={isHidden || undefined}
+    >
       <div className="paper-grain-overlay" aria-hidden="true" />
       <div className="back-ghost-number" aria-hidden="true">
         {dates.day}

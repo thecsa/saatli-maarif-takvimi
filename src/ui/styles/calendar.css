@@ -1028,6 +1028,7 @@
   border: 1px dashed rgba(70, 68, 60, 0.34);
   border-radius: 2px;
   background: rgba(255, 252, 244, 0.16);
+  transform: rotate(-0.25deg);
 }
 
 .pencil-note-header {

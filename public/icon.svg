@@ -15,6 +15,5 @@
   <line x1="64" y1="24" x2="69" y2="21" stroke="#2c1d18" stroke-width="1.6" stroke-linecap="round"/>
   <rect x="22" y="42" width="84" height="66" rx="4" fill="url(#paper)"/>
   <rect x="22" y="42" width="84" height="14" fill="#9f1c1c"/>
-  <circle cx="64" cy="81" r="2" fill="none"/>
   <text x="64" y="92" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="38" fill="#1e1d1a">30</text>
 </svg>
