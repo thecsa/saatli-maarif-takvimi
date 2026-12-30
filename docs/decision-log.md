@@ -1,0 +1,37 @@
+# Saatli Maarif Takvimi — Karar ve İterasyon Günlüğü
+
+Bu dosya, proje boyunca alınan tüm önemli kararları, araştırma bulgularını, yapılan hataları, görsel öz-denetim notlarını ve iyileştirme turlarını tarih sırasıyla kaydeder.
+
+---
+
+## Kayıt 1 — 30 Aralık 2026: Beyin Fırtınası ve Araştırma
+
+### Bağlam ve Hedef
+Kullanıcının İzmir'de kendi kişisel kullanımı için çocukluğundaki **Saatli Maarif Takvimi** nostaljisini yaşatacak, bilgisayar tarihini otomatik alan, önlü arkalı, gerçek gökyüzü ve doğru namaz vakitlerine sahip bir dijital takvim.
+
+### Araştırma Bulguları
+1. **Klasik Saatli Maarif Takvimi Anatomisi:**
+   - Ön yüzde kırmızı-siyah matbaa baskısı, bordo mukavva başlık/saat amblemi, üstten tırtıllı koparma çizgisi, ortada iri rakamla Miladi tarih, üstte Hicri/Rumi karşılıkları ve halk takvimi notları, yanlarda vakit/güneş/ay cetvelleri, altta bebek isimleri ve kısa söz.
+   - Arka yüzde tek renk siyah/kömür baskıyla tarihte bugün, yemek/pratik bilgiler, edebi metinler ve alıntılar.
+2. **İzmir Namaz Vakitleri Doğruluğu:**
+   - `adhan` kütüphanesindeki `CalculationMethod.Turkey()` parametreleri: Fecr `18°`, Yatsı `17°`, dakika ayarlamaları (`sunrise: -7`, `dhuhr: +5`, `asr: +4`, `maghrib: +7`). Diyanet'in resmi tablolarına çok yakın (~1–2 dk sapma olasılığı) ama resmi tablolar yerelleştirilmiş kapalı tablolar olduğu için mutlak doğruluk için **hibrit yaklaşım** seçildi: internet varken Diyanet İzmir resmi verisi önbelleğe alınır; çevrimdışı kalınırsa Diyanet açılı astronomik hesap devreye girer ve kaynak yaprakta şeffafça belirtilir.
+   - Diyanet ikindi vakti için standart/Şafii `1x` gölge boyu esas alınır (Hanefi `2x` değil).
+3. **Font Türkçe Karakter Desteği:**
+   - **Space Grotesk:** Google Fonts üzerinden WOFF2 formatında tam Türkçe karakter (`ÇĞIİÖŞÜçğıiöşü`) ve değişken ağırlık (300–700) desteği doğrulanmış.
+   - **Excalifont:** OFL-1.1 lisanslı, yerel olarak paketlenebilen el yazısı fontu; geçmişte bazı Latin Extended karakterlerde eksiklik tartışmaları olduğundan uygulama aşamasında otomatik Türkçe glif testi yapılacak ve eksik karakter çıkarsa yerel Türkçe uyumlu el yazısı yedek font eklenecek.
+
+### Alınan Kararlar
+- **Yaklaşım:** **Yaklaşım 1** — Yerel web uygulaması + Chromium `--app` bağımsız pencere kısayolu seçildi.
+  - *Neden:* En yüksek kağıt/tipografi/SFX işçiliği ve Playwright ile ekran görüntülü görsel öz-denetim avantajı.
+  - *Gelecek Notu:* Kullanıcı ileride **masaüstü widget'ı** olarak da kullanmak istiyor; `src/core/` tamamen arayüzden bağımsız kurulacak ve `?mode=widget` kompakt görünümü eklenecek.
+- **Konum:** İzmir (`38.4237° K, 27.1428° D`, `Europe/Istanbul` / UTC+3, yaz saati yok).
+- **Malzeme ve Renk:** Hafif grimtrak-sıcak **samanlı kağıt** dokusu (`#E4E0D5`–`#DAD6CA`), ön yüzde klasik kırmızı-siyah baskı, arka yüzde tek renk siyah/kömür baskı, üstte bordo mukavva başlık.
+- **Tipografi:** Ana font **Space Grotesk**, kurşun kalem notu **Excalifont** + gerçek kuru grafit/kurşun kalem yazım dokusu.
+- **Ses Efektleri (SFX):** Sentetik Web Audio gürültüsü yok; CC0/telifsiz SFX kütüphanelerinden **gerçek kağıt/takvim yaprağı koparma** ve **sayfa çevirme** kayıtları bulunup yerel paketlenecek.
+- **Dil / Etiketleme:** `Evre`, `D/B` gibi kısaltmalar yok. Doğrudan `Yeni Ay`, `Büyüyen Hilal`, `İlk Dördün (Yarım Ay)`, `Büyüyen Şişkin Ay`, `Dolunay`, `Küçülen Şişkin Ay`, `Son Dördün (Yarım Ay)`, `Küçülen Hilal`, `Aydınlanma`, `Güneş Doğuşu`, `Güneş Batışı`, `Ay Doğuşu`, `Ay Batışı` kullanılacak.
+- **Ritüel ve Kurallar:**
+  - Koparılan/işaretlenen yapraklar **Saklanan Yapraklar Kutusu**'nda (arama ve filtreleme destekli) tutulur.
+  - Sürpriz bozulmasın diye gelecek günler (`> bugün`) kilitli; geçmiş günler (`<= bugün`) açık.
+  - Kişisel notlar ve arşiv için JSON yedek dışa/içe aktar özelliği eklenecek.
+- **Eklenen Geleneksel Unsurlar:** Hicri ve Rumi tarih, Türk halk takvimi notları (cemre, Hıdırellez, fırtına günleri vb.) ve hibrit doğruluk garantili İzmir namaz vakitleri.
+- **Çalışma Disiplini:** Kırmızı → yeşil TDD, Playwright görsel öz-denetim, çoklu ajan istişaresi ve bu günlükte kesintisiz kayıt tutma.
