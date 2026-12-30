@@ -85,12 +85,13 @@ Bu proje, tamamen kişisel kullanım için geliştirilen dijital bir **Saatli Ma
 Ön yüz ferah, dengeli ve tek bakışta okunur olacak şekilde tasarlanır:
 
 1. **Üst Bant:** Yıl, **Ay Adı** (büyük ve kırmızı), Haftanın Günü, **Hicri Tarih**, **Rumi Tarih** ve o güne denk gelen bir **Halk Takvimi** olayı varsa (cemre düşmesi, Hıdırellez, zemheri, erbaîn, hamsin, fırtına günleri, mevsim dönümleri, resmi/dini günler) onun kısa notu.
-2. **Sol Sütun — İzmir Namaz Vakitleri:** İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı. Altında küçük ve şeffaf bir kaynak göstergesi:
+2. **Sol Sütun — İzmir Namaz Vakitleri:** İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı. Altında küçük ve şeffaf bir kaynak ve fark açıklaması yer alır *(Tasarımcı kararı — Diyanet'in `temkin` payı nedeniyle sol sütundaki `Güneş`/`Akşam` saatleriyle sağ sütundaki gerçek ufuk doğuş/batış saatleri arasında ~5–7 dakika fark olabilir; iki sayı da doğru tanımıyla açıkça korunur)*:
    - Çevrimiçi Diyanet verisi kullanılıyorsa: `Diyanet · İzmir`
    - Çevrimdışı astronomik hesaplama kullanılıyorsa: `Astronomik Hesap · İzmir`
+   - Alt mikro not: `Namaz vakitleri temkin payı içerir; sağ sütun gerçek astronomik doğuş ve batıştır.`
 3. **Orta Odak Alanı:** Çok büyük ve dengeli **Gün Rakamı** (`tabular-nums`), altında gün adı (ör. *Çarşamba*) ve o güne özgü kısa bir vecize/atasözü veya mevsim cümlesi.
 4. **Sağ Sütun — Güneş ve Ay (İzmir):** Hiçbir teknik veya anlaşılmaz kısaltma (`Evre`, `D/B` vb.) **kullanılmaz**. Tüm başlıklar duru ve sıcak Türkçedir:
-   - *Güneş Doğuşu* / *Güneş Batışı* (`SS:DD`)
+   - *Güneş Doğuşu* / *Güneş Batışı* (`SS:DD` — gerçek astronomik ufuk zamanı)
    - *Gün Uzunluğu* (ör. `9 saat 33 dakika`) ve günlük değişim (`Dünden 1 dakika uzun`, `Dünden 1 dakika kısa` veya `Dünle aynı`)
    - Kuzey yarım küre / İzmir bakış açısına göre doğru çizilmiş astronomik **SVG Ay Evresi** görseli (doğru aydınlık/karanlık yarı yönü ve aydınlanma oranıyla)
    - Tam ve anlaşılır Türkçe ay evresi adı:
@@ -102,7 +103,7 @@ Bu proje, tamamen kişisel kullanım için geliştirilen dijital bir **Saatli Ma
      - *Küçülen Şişkin Ay*
      - *Son Dördün (Yarım Ay)*
      - *Küçülen Hilal*
-   - *Aydınlanma*: `%62` gibi açık ifade
+   - *Aydınlanma*: `%62` gibi açık ifade (yanında küçük gözlem saati notu: `21:00 İzmir gökyüzü` — *(Tasarımcı kararı: her yaprağın arşivde de tutarlı ve akşam sokağa çıkıp gökyüzüne bakma ritüeline uygun kalması için ay evresi ve aydınlanma oranı varsayılan olarak yerel `21:00` TRT anına göre hesaplanır; kullanıcı isterse bugünün yaprağında canlı anlık gökyüzüne geçebilir)*)
    - *Ay Doğuşu* / *Ay Batışı*: O takvim gününde doğmuyorsa veya batmıyorsa belirsiz tire yerine doğrudan `Bugün doğmuyor` / `Bugün batmıyor` yazısı
 5. **Alt Şerit — Bebek İsmi Önerileri:** *Kız İsmi* ve *Erkek İsmi* önerisi (her biri kısa, doğru Türkçe anlamıyla).
 6. **Etkileşim Düğmeleri:**
@@ -128,7 +129,7 @@ Tek renk kömür/siyah klasik matbaa baskısıyla rahat okuma sunar:
 - **Saklanan Yapraklar Kutusu (Arşiv):**
   - Koparılmış ve özel olarak işaretlenmiş yaprakları tarih sırasıyla (en yeni üstte) sunar.
   - Filtreler: *Tümü*, *Yalnızca İşaretlediklerim*, *Notlu Yapraklar*.
-  - Tam metin arama: yemek adı/malzeme, kız/erkek bebek ismi, kitap alıntısı/yazar, tarihte bugün olayları ve kişisel kurşun kalem notları içinde arama.
+  - Tam metin arama: yemek adı/malzeme, kız/erkek bebek ismi ve anlamı, kitap alıntısı/yazar/kitap, ön yüzdeki günün sözü, halk takvimi notu, tarihte bugün olayları ve kişisel kurşun kalem notları içinde arama.
   - Herhangi bir yaprağa tıklandığında o günün gerçek astronomik ve takvim verisiyle **ön ve arka yüzü** eksiksiz görüntülenir ve kurşun kalem notu okunup güncellenebilir.
 - **Gece Yarısı Geçişi:** Uygulama açıkken tarih değişirse, kullanıcı isterse o anki yaprağını bozmadan üstte nazik bir *"Yeni gün başladı — bugünün yaprağına geç"* uyarısı gösterilir.
 - **Yıl / Artık Yıl Yönetimi:** Tüm yıllar desteklenir; astronomi, namaz vakitleri, Hicri ve Rumi tarihler doğrudan gerçek `YYYY-AA-GG` tarihinden hesaplanır. İçerik havuzu `AA-GG` anahtarıyla 366 gün (`02-29` dahil) olarak çalışır; artık olmayan yıllarda `02-29` atlanır.
@@ -151,6 +152,7 @@ src/
 └── widget/                # ?mode=widget kompakt görünümü (gelecekteki Linux widget köprüsü için)
 ```
 
+- **Kompakt `?mode=widget` Görünümü *(Tasarımcı kararı)*:** İlk sürümde gelecekteki masaüstü widget'ının temelini doğrulayan sade, kompakt bir kart (`~320×420 px`) olarak sunulur: tarih (Miladi + Hicri/Rumi), İzmir SVG ay evresi + Türkçe adı + aydınlanma %, güneş doğuş/batış, sıradaki namaz vakti ve tam yaprağa geçiş bağlantısı. Varsayılan zemin opak samanlı kağıttır; ileride duvar kağıdı bindirmeleri için `?bg=transparent` desteği bulunur.
 - **Gelecekteki Masaüstü Widget Notu:** `src/core/` modülleri tarayıcı veya React bağımlılığı içermez; ileride bir masaüstü widget'ı (ör. Electron/Tauri mini pencere, webview tabanlı masaüstü bileşeni veya CLI beslemeli Conky/Eww betiği) aynı çekirdeği ya da `?mode=widget` görünümünü doğrudan kullanabilir.
 - **Masaüstü Başlatıcısı:** Depo içinde Linux için yerel sunucuyu ayağa kaldırıp `chromium --app=http://localhost:...` ile bağımsız pencere açan bir başlatma betiği ve isteğe bağlı `.desktop` kısayol şablonu yer alacaktır.
 
@@ -162,10 +164,11 @@ src/
   - Çevrimdışı yedek katman: `adhan` kütüphanesi `CalculationMethod.Turkey()` parametreleriyle İzmir koordinatlarında çalıştırılır (**önemli not:** Diyanet ikindi vakti için standart/Şafii `1x` gölge boyunu esas alır, Hanefi `2x` değil). Her iki kaynak arasındaki sapma gerçek Diyanet İzmir tablolarına karşı testle doğrulanır.
   - Yaprakta hangi kaynağın aktif olduğu her zaman açıkça etiketlenir.
 - **Hicri ve Rumi Takvim:** Bilgisayarın yerel tarihinden deterministik ve test edilmiş dönüşüm (İngiliz/Intl `islamic-umalqura` veya Diyanet'le uyumlu doğrulanmış kütüphane + standart 13 günlük Gregoryen-Rumi farkı kontrolü ve Türkiye özel gün/bayram eşleştirmesi).
-- **366 Günlük Özgün Türkçe İçerik:** 12 aylık modüllere bölünmüş, `01-01` – `12-31` arası eksiksiz ve doğrulanmış veri:
+- **366 Günlük Özgün Türkçe İçerik *(Tasarımcı kararı: doğrulama ve tekrarsızlık standardı)*:** 12 aylık modüllere bölünmüş, `01-01` – `12-31` arası eksiksiz ve doğrulanmış veri:
   - Hiçbir gün boş alan içermez.
-  - Günün yemekleri ve kitap alıntıları 366 gün boyunca **tekrarsız** olur; yemekler İzmir/Ege iklimine ve mevsimlere uygun seçilir.
-  - Tarihte bugün ve kitap alıntıları gerçek ve doğrulanmış kaynaklardan derlenir; tereddüt edilen alıntı veya tarihler doğrulanmadan eklenmez.
+  - Günün yemekleri (366), kitap alıntıları (366), ön yüz günün sözleri/mevsim cümleleri (366) ve kız/erkek bebek isimleri (366 kız + 366 erkek) yıl boyunca **tekrarsız** tutulur; yemekler İzmir/Ege iklimine ve mevsimlere uygun seçilir.
+  - Kişisel ve çevrimdışı kullanım olduğu için kitap alıntılarında Türk ve dünya edebiyatından kısa (genellikle 1–3 cümle) alıntılar yazar ve kitap adıyla birlikte yer alabilir; kamu malı olmayan eserlerde de yalnızca kısa alıntı ve doğru kaynak gösterimi kullanılır.
+  - Tarihte bugün ve kitap alıntıları gerçek kaynaklardan kontrol edilir; her kayıt için isteğe bağlı `sourceRef` / kaynak notu alanı desteklenir ve doğruluğundan emin olunmayan hiçbir olay veya alıntı eklenmez.
 
 ## 8. Test Stratejisi (Kırmızı → Yeşil TDD), Görsel Öz-Denetim ve Karar Günlüğü
 
@@ -173,7 +176,7 @@ src/
    - İzmir güneş doğuş/batış, gün uzunluğu, günlük fark, ay evresi adlandırması, aydınlanma yüzdesi, kuzey yarım küre SVG yönü ve *"Bugün doğmuyor/batmıyor"* sınır durumları.
    - Diyanet İzmir namaz vakitleri sıralaması (`İmsak < Güneş < Öğle < İkindi < Akşam < Yatsı`), önbellek okuma/yazma, ağ hatasında çevrimdışı geri dönüş ve kaynak etiketi doğruluğu.
    - Hicri/Rumi dönüşüm doğruluğu ve halk takvimi tarihleri (cemreler, Hıdırellez, gündönümü/ekinoks).
-   - 366 günlük veri bütünlüğü: tam 366 gün (`02-29` dahil), sıfır boş alan, sıfır yinelenen yemek veya kitap alıntısı, geçerli Türkçe UTF-8 karakterler ve kaynak/yazar alanlarının doluluğu.
+   - 366 günlük veri bütünlüğü: tam 366 gün (`02-29` dahil), sıfır boş alan, sıfır yinelenen yemek / kitap alıntısı / günün sözü / kız veya erkek bebek ismi, geçerli Türkçe UTF-8 karakterler ve kaynak/yazar alanlarının doluluğu.
    - Tarih ve arşiv kuralları: ilk açılış, koparılmamış geçmiş günlerin birikmesi, *"Bugüne Kadar Kopar ve Sakla"*, gelecek gün kilidi, kurşun kalem notu kalıcılığı, arama ve JSON yedek dışa/içe aktar.
    - Font Türkçe glif doğrulaması (`Space Grotesk` ve `Excalifont` içinde `ÇĞIİÖŞÜçğıiöşü` kontrolü).
    - Gerçek SFX ses dosyalarının varlığı ve yüklenebilirliği.
