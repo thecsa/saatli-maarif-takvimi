@@ -35,3 +35,15 @@ Kullanıcının İzmir'de kendi kişisel kullanımı için çocukluğundaki **Sa
   - Kişisel notlar ve arşiv için JSON yedek dışa/içe aktar özelliği eklenecek.
 - **Eklenen Geleneksel Unsurlar:** Hicri ve Rumi tarih, Türk halk takvimi notları (cemre, Hıdırellez, fırtına günleri vb.) ve hibrit doğruluk garantili İzmir namaz vakitleri.
 - **Çalışma Disiplini:** Kırmızı → yeşil TDD, Playwright görsel öz-denetim, çoklu ajan istişaresi ve bu günlükte kesintisiz kayıt tutma.
+
+---
+
+## Kayıt 2 — 30 Aralık 2026: Tasarım Dokümanı Bağımsız İncelemesi (Builder Check)
+
+Bağımsız bir `Design Spec Reviewer` alt ajanı tasarım dokümanını inceledi ve planlama öncesinde netleştirilmesi gereken 5 kritik nokta bildirdi. Tümü aşağıdaki *Tasarımcı Kararları* ile dokümana işlendi (kullanıcı onay sırasında dilerse herhangi birini değiştirebilir):
+
+1. **Diyanet `temkin` payı ve astronomik doğuş/batış farkı (~5–7 dk):** Sol sütun Diyanet vakitlerini, sağ sütun gerçek astronomik doğuş/batışı olduğu gibi koruyacak; sol sütun altında iki tanımı açıklayan kısa bir mikro not yer alacak.
+2. **Ay evresi referans saati:** Her yaprağın arşivde de tutarlı kalması ve akşam sokağa çıkıp gökyüzüne bakma ritüeline uyması için varsayılan referans saati `21:00` TRT (`21:00 İzmir gökyüzü`) olarak belirlendi.
+3. **366 günlük doğrulama ve telif/alıntı sınırı:** Kişisel yerel kullanım için Türk ve dünya edebiyatından kısa (1–3 cümle) yazar/kitap bilgili alıntılar serbest; doğrulanmamış alıntı/olay eklenmeyecek, isteğe bağlı kaynak referansı alanı desteklenecek.
+4. **Tekrarsızlık ve arama kapsamı:** Yemekler (366), kitap alıntıları (366), ön yüz günün sözleri (366) ve kız/erkek bebek isimleri (366 + 366) yıl boyunca tekrarsız olacak; arama indeksi ön yüz günün sözünü, bebek isim anlamlarını ve halk takvimi notlarını da kapsayacak.
+5. **`?mode=widget` biçimi:** İlk sürümde ~320×420 px kompakt kart (tarih + Hicri/Rumi, ay SVG + Türkçe adı + %, güneş doğuş/batış, sıradaki namaz vakti, tam yaprak bağlantısı); varsayılan opak samanlı kağıt, gelecekteki masaüstü bindirmeleri için `?bg=transparent` desteği.
