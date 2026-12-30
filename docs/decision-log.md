@@ -108,3 +108,20 @@ Bağımsız bir `Design Spec Reviewer` alt ajanı tasarım dokümanını inceled
 7. **Yaşam döngüsü & erişilebilirlik:** `DEFAULT_NOW_PROVIDER` sabitlendi, `WidgetBootstrap` 30 saniyelik yenileme zamanlayıcısı aldı, `MoonPhaseSvg` kimlikleri `useId()` oldu, `URL.revokeObjectURL` 1 sn ertelendi, koparma zamanlayıcısı unmount'ta temizlendi, `icon.svg` ölü elemanı temizlendi, `.pencil-note-wrap` bütünüyle `-0.25°` eğilerek satır çizgileriyle yazı hizası korundu.
 
 Tüm kontroller (`typecheck`, `vitest`, `vite build`, `playwright test`, `bash -n`) sıfır hatayla geçti ve proje kullanıma hazır.
+
+---
+
+## Kayıt 7 — 30 Aralık 2026: Çoklu Platform Masaüstü Başlatıcıları (Linux, macOS, Windows)
+
+### Karar
+Kullanıcı isteğiyle **1. yol** (Node.js tabanlı ortak masaüstü başlatıcı + her işletim sistemi için yerel çift tıklanabilir betikler ve kısayol kurucular) seçildi.
+
+### Yapılanlar
+- **Ortak çekirdek (`scripts/desktop-launcher.mjs` + `.d.ts`):** Harici paket gerektirmeyen yerleşik Node `http` statik sunucusu (dizin dışına çıkış / path traversal korumalı, doğru MIME tipli), platforma göre Chromium ailesi algılama (Windows: Edge → Chrome → Brave → `cmd start`; macOS: Chrome → Edge → Brave → Chromium → `open`; Linux: `chromium` → `chromium-browser` → `google-chrome` → `microsoft-edge` → `brave-browser` → `xdg-open`), ve Playwright için platform bağımsız tarayıcı yolu algılama.
+- **Ortak başlatıcı (`scripts/launch-desktop.mjs`, `npm run desktop`):** `dist/` yoksa otomatik derler, `127.0.0.1` üzerinde uygun portu açar (4173 doluysa boş porta geçer), pencereyi bağımsız modda (`--app=... --window-size=980,960`) açar ve Windows/macOS'ta tarayıcı devredip erken kapanırsa yerel sunucuyu `Ctrl+C`'ye kadar ayakta tutar.
+- **Platform betikleri:**
+  - Windows: `scripts/launch-windows.bat`, `scripts/install-windows-shortcut.ps1`
+  - macOS: `scripts/launch-macos.command`, `scripts/install-macos-app.sh`
+  - Linux: `scripts/launch-desktop.sh` ortak Node başlatıcıya bağlandı.
+- **Test araçları:** `playwright.config.ts` ve `scripts/capture-screenshots.mjs` içindeki sabit `/usr/bin/chromium` yolu `resolvePlaywrightExecutablePath()` ile değiştirildi.
+- **Kırmızı → Yeşil TDD:** `tests/scripts/desktopLauncher.test.ts` (7 test) önce kırmızıda doğrulandı, ardından yeşile döndürüldü.

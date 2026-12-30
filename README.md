@@ -23,16 +23,32 @@ npm run test:e2e     # Uçtan uca tarayıcı testleri (Playwright + Chromium)
 npm run typecheck    # TypeScript tip kontrolü
 ```
 
-## Masaüstü Penceresi Olarak Başlatma (Linux)
+## Masaüstü Penceresi Olarak Başlatma (Linux, macOS ve Windows)
+
+Tüm işletim sistemlerinde çalışan tek ortak komut (yalnızca Node.js kurulu olması yeterlidir):
 
 ```bash
-./scripts/launch-desktop.sh
+npm run desktop
 ```
 
-Uygulama menüsüne kısayol eklemek için:
-
+### Linux
 ```bash
-./scripts/install-desktop-shortcut.sh
+./scripts/launch-desktop.sh             # Masaüstü penceresinde başlat
+./scripts/install-desktop-shortcut.sh   # Uygulama menüsüne kısayol ekle
+```
+
+### macOS
+- Finder'dan [scripts/launch-macos.command](scripts/launch-macos.command) dosyasına çift tıklayın (Chrome, Edge, Brave veya Chromium varsa bağımsız pencere olarak, yoksa varsayılan tarayıcıda açılır).
+- `~/Applications/Saatli Maarif Takvimi.app` kısayolu oluşturmak için:
+```bash
+./scripts/install-macos-app.sh
+```
+
+### Windows
+- Dosya Gezgini'nden [scripts/launch-windows.bat](scripts/launch-windows.bat) dosyasına çift tıklayın (Edge, Chrome veya Brave varsa bağımsız pencere olarak açılır).
+- Masaüstü ve Başlat Menüsü kısayolu oluşturmak için PowerShell'de çalıştırın:
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install-windows-shortcut.ps1
 ```
 
 ## Karar ve İterasyon Günlüğü
